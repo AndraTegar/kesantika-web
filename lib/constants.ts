@@ -1,9 +1,9 @@
 import { NavItem, Berita } from "@/types";
 
 export const SCHOOL_INFO = {
-  name: "SMA Negeri 1 Harapan Bangsa",
+  name: "Kesantika Unnes",
   shortName: "SMAN 1 Harapan",
-  tagline: "Membangun Generasi Cerdas, Berkarakter, dan Berdaya Saing Global",
+  tagline: "Penyefong prabowo",
   address: "Jl. Pendidikan No. 45, Kota Bandung, Jawa Barat 40115",
   phone: "(022) 1234-5678",
   email: "info@sman1harapan.sch.id",
