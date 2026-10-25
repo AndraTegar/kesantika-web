@@ -11,9 +11,9 @@ export const SCHOOL_INFO = {
 
 export const NAV_LINKS: NavItem[] = [
   { label: "Beranda", href: "/" },
-  { label: "Fungsionaris", href: "/profil" },
+  { label: "Fungsionaris", href: "/fungsionaris" },
   { label: "Profil", href: "/profil" },
-  { label: "Program Kerja", href: "/program-kerja" },
+  { label: "Program Kerja", href: "/progja" },
   { label: "Kontak", href: "/kontak" },
 ];
 
