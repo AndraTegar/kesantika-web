@@ -2,20 +2,25 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Menu, X, GraduationCap } from "lucide-react";
+import { Menu, X, School } from "lucide-react";
 import { NAV_LINKS, SCHOOL_INFO } from "@/lib/constants";
+import Image from "next/image";
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 bg-[#101820] text-white border-b border-white/10">
+    <header className="sticky top-0 z-50 bg-[#BB9E5F] text-white border-b border-white/10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
         {/* Logo */}
         <Link href="/" className="flex items-center gap-3 font-black text-white">
-          <div className="p-2 bg-[#00AA13] text-white rounded-xl">
-            <GraduationCap className="w-6 h-6" />
-          </div>
+          <Image
+            src="/images/logo.svg"
+            alt="Kesantika"
+            width={48}
+            height={48}
+            className="object-contain"
+          />
           <span className="text-xl tracking-tight">{SCHOOL_INFO.shortName}</span>
         </Link>
 
@@ -31,10 +36,10 @@ export default function Navbar() {
             </Link>
           ))}
           <Link
-            href="/ppdb"
-            className="bg-[#00AA13] hover:bg-[#008f10] text-white text-sm font-bold px-5 py-2.5 rounded-full transition-colors"
+            href="/open-recruitment"
+            className="bg-[#971A17] hover:bg-[#008f10] text-white text-sm font-bold px-5 py-2.5 rounded-full transition-colors"
           >
-            Info PPDB
+            Open Recruitment
           </Link>
         </nav>
 
@@ -50,23 +55,23 @@ export default function Navbar() {
 
       {/* Menu Mobile */}
       {isOpen && (
-        <div className="md:hidden bg-[#101820] border-b border-white/10 px-4 pt-2 pb-6 space-y-3">
+        <div className="md:hidden bg-[#971A17] border-b border-white/10 px-4 pt-2 pb-6 space-y-3">
           {NAV_LINKS.map((item) => (
             <Link
               key={item.href}
               href={item.href}
               onClick={() => setIsOpen(false)}
-              className="block py-2 text-sm font-bold text-slate-200 hover:text-[#00AA13]"
+              className="block py-2 text-sm font-bold text-slate-200 hover:text-[#971A17]"
             >
               {item.label}
             </Link>
           ))}
           <Link
-            href="/ppdb"
+            href="/open-recruitment"
             onClick={() => setIsOpen(false)}
-            className="block w-full text-center bg-[#00AA13] text-white text-sm font-bold py-3 rounded-full mt-2"
+            className="block w-full text-center bg-[#971A17] text-white text-sm font-bold py-3 rounded-full mt-2"
           >
-            Info PPDB
+            Open Recruitment
           </Link>
         </div>
       )}

@@ -19,7 +19,7 @@ export default function HomePage() {
       value: "1.200+",
       desc: "Generasi muda aktif yang siap berkarya dan berprestasi.",
       icon: Users,
-      bg: "bg-[#00AA13]", // Hijau Gojek
+      bg: "bg-[#971A17]", // Hijau Gojek
     },
     {
       label: "Guru Tersertifikasi",
@@ -67,7 +67,7 @@ export default function HomePage() {
 
             <h1 className="text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight leading-[1.08] mb-6">
               Selamat Datang di{" "}
-              <span className="text-[#00AA13]">{SCHOOL_INFO.name}</span>
+              <span className="text-[#BB9E5F]">{SCHOOL_INFO.name}</span>
             </h1>
 
             <p className="text-lg sm:text-xl text-slate-200 max-w-2xl leading-relaxed mb-10">
@@ -77,7 +77,7 @@ export default function HomePage() {
             <div className="flex flex-wrap items-center gap-4">
               <Link
                 href="/ppdb"
-                className="bg-[#00AA13] hover:bg-[#008f10] text-white font-bold px-8 py-4 rounded-full transition-colors inline-flex items-center gap-2 shadow-lg"
+                className="bg-[#971A17] hover:bg-[#008f10] text-white font-bold px-8 py-4 rounded-full transition-colors inline-flex items-center gap-2 shadow-lg"
               >
                 Daftar PPDB Sekarang
                 <ArrowUpRight className="w-5 h-5" />
@@ -97,7 +97,7 @@ export default function HomePage() {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-24">
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
           <div>
-            <span className="text-xs font-extrabold uppercase tracking-widest text-[#00AA13]">
+            <span className="text-xs font-extrabold uppercase tracking-widest text-[#971A17]">
               Skala & Kualitas Kami
             </span>
             <h2 className="text-3xl sm:text-5xl font-black tracking-tight mt-2">
@@ -143,7 +143,7 @@ export default function HomePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4">
             <div>
-              <span className="text-xs font-extrabold uppercase tracking-widest text-[#00AA13]">
+              <span className="text-xs font-extrabold uppercase tracking-widest text-[#971A17]">
                 Kabar Terkini
               </span>
               <h2 className="text-3xl sm:text-5xl font-black tracking-tight mt-2">
@@ -171,7 +171,7 @@ export default function HomePage() {
               >
                 <div>
                   <div className="flex items-center justify-between gap-4 mb-5">
-                    <span className="inline-block text-xs font-extrabold text-[#00AA13] bg-[#00AA13]/10 px-3.5 py-1.5 rounded-full">
+                    <span className="inline-block text-xs font-extrabold text-[#971A17] bg-[#971A17]/10 px-3.5 py-1.5 rounded-full">
                       {berita.category}
                     </span>
                     <span className="text-xs font-semibold text-slate-400">
@@ -179,7 +179,7 @@ export default function HomePage() {
                     </span>
                   </div>
 
-                  <h3 className="text-xl sm:text-2xl font-black text-[#101820] mb-3 group-hover:text-[#00AA13] transition-colors">
+                  <h3 className="text-xl sm:text-2xl font-black text-[#101820] mb-3 group-hover:text-[#971A17] transition-colors">
                     <Link href={`/berita/${berita.slug}`}>{berita.title}</Link>
                   </h3>
 
@@ -190,7 +190,7 @@ export default function HomePage() {
 
                 <Link
                   href={`/berita/${berita.slug}`}
-                  className="inline-flex items-center gap-1.5 text-sm font-extrabold text-[#101820] group-hover:text-[#00AA13] transition-colors"
+                  className="inline-flex items-center gap-1.5 text-sm font-extrabold text-[#101820] group-hover:text-[#971A17] transition-colors"
                 >
                   Baca Selengkapnya
                   <ArrowUpRight className="w-4 h-4" />
@@ -203,7 +203,7 @@ export default function HomePage() {
 
       {/* 4. CTA BANNER BAWAH */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-        <div className="bg-[#00AA13] text-white rounded-3xl p-8 sm:p-14 flex flex-col lg:flex-row items-center justify-between gap-8">
+        <div className="bg-[#971A17] text-white rounded-3xl p-8 sm:p-14 flex flex-col lg:flex-row items-center justify-between gap-8">
           <div className="max-w-2xl text-center lg:text-left">
             <h2 className="text-3xl sm:text-4xl font-black tracking-tight mb-3">
               Siap menjadi bagian dari {SCHOOL_INFO.shortName}?

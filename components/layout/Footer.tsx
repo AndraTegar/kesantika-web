@@ -22,7 +22,7 @@ export default function Footer() {
               <li key={item.href}>
                 <Link
                   href={item.href}
-                  className="hover:text-[#00AA13] transition-colors"
+                  className="hover:text-[#971A17] transition-colors"
                 >
                   {item.label}
                 </Link>

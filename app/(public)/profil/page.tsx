@@ -43,7 +43,7 @@ const SKALA_KAMI = [
     angka: "2018",
     judul: "Tahun Berdiri",
     deskripsi: "Konsisten bertumbuh dan mencetak kader terbaik di lingkungan UNNES.",
-    bgClass: "bg-[#00AA13] text-white", // Hijau Gojek
+    bgClass: "bg-[#971A17] text-white", // Hijau Gojek
     badgeClass: "bg-black/20 text-white",
     icon: Calendar,
   },
@@ -85,7 +85,7 @@ const NILAI_UTAMA = [
     title: "Integritas",
     desc: "Menjunjung tinggi kejujuran, tanggung jawab, dan etika dalam setiap langkah.",
     icon: Award,
-    accent: "group-hover:bg-[#00AA13] group-hover:text-white",
+    accent: "group-hover:bg-[#971A17] group-hover:text-white",
   },
   {
     title: "Kolaborasi",
@@ -113,7 +113,7 @@ const STRUKTUR_PENGURUS = [
     jabatan: "Ketua Umum",
     bidang: "Badan Pengurus Harian",
     inisial: "AF",
-    warna: "bg-[#00AA13]",
+    warna: "bg-[#971A17]",
   },
   {
     nama: "Siti Rahmawati",
@@ -142,7 +142,7 @@ const STRUKTUR_PENGURUS = [
     jabatan: "Kepala Divisi PSDM",
     bidang: "Pengembangan Sumber Daya",
     inisial: "DA",
-    warna: "bg-[#00AA13]",
+    warna: "bg-[#971A17]",
   },
   {
     nama: "Aulia Zahra",
@@ -163,11 +163,11 @@ export default function ProfilPage() {
       {/* 1. HERO SECTION (Hitam Pekat Khas Gojek + Aksen Hijau) */}
       <section className="relative pt-20 pb-32 lg:pt-28 lg:pb-40 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto text-white">
         {/* Efek Cahaya Hijau di Latar Belakang */}
-        <div className="absolute top-10 left-1/2 -translate-x-1/2 w-[500px] h-[250px] bg-[#00AA13]/25 blur-[120px] rounded-full pointer-events-none" />
+        <div className="absolute top-10 left-1/2 -translate-x-1/2 w-[500px] h-[250px] bg-[#971A17]/25 blur-[120px] rounded-full pointer-events-none" />
 
         <div className="relative z-10 max-w-4xl">
           <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md border border-white/15 px-4 py-2 rounded-full mb-8">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#00AA13] animate-pulse" />
+            <span className="w-2.5 h-2.5 rounded-full bg-[#971A17] animate-pulse" />
             <span className="text-xs sm:text-sm font-bold tracking-wide uppercase text-white">
               Kenali {PROFIL_DATA.nama}
             </span>
@@ -184,13 +184,13 @@ export default function ProfilPage() {
           <div className="flex flex-wrap items-center gap-4">
             <a
               href="#skala-kami"
-              className="bg-[#00AA13] hover:bg-[#008f10] text-white font-bold px-8 py-4 rounded-full transition-all inline-flex items-center gap-2 shadow-lg shadow-[#00AA13]/25"
+              className="bg-[#971A17] hover:bg-[#008f10] text-white font-bold px-8 py-4 rounded-full transition-all inline-flex items-center gap-2 shadow-lg shadow-[#971A17]/25"
             >
               Jelajahi Profil Kami
               <ArrowUpRight className="w-5 h-5" />
             </a>
             <div className="flex items-center gap-2 text-sm text-slate-300 px-4 py-2">
-              <MapPin className="w-4 h-4 text-[#00AA13]" />
+              <MapPin className="w-4 h-4 text-[#971A17]" />
               <span>{PROFIL_DATA.lokasi}</span>
             </div>
           </div>
@@ -206,7 +206,7 @@ export default function ProfilPage() {
           {/* Header Skala & Perjalanan */}
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
             <div>
-              <span className="text-xs font-extrabold uppercase tracking-widest text-[#00AA13] bg-[#00AA13]/10 px-4 py-1.5 rounded-full">
+              <span className="text-xs font-extrabold uppercase tracking-widest text-[#971A17] bg-[#971A17]/10 px-4 py-1.5 rounded-full">
                 Skala & Jejak Kami
               </span>
               <h2 className="text-3xl sm:text-5xl font-black tracking-tight mt-4">
@@ -268,12 +268,12 @@ export default function ProfilPage() {
 
             {/* Kartu Samping Hitam Pekat */}
             <div className="lg:col-span-5 bg-[#101820] text-white rounded-[2.5rem] p-8 sm:p-12 flex flex-col justify-between relative overflow-hidden">
-              <div className="absolute -bottom-12 -right-12 w-48 h-48 bg-[#00AA13]/30 rounded-full blur-2xl pointer-events-none" />
+              <div className="absolute -bottom-12 -right-12 w-48 h-48 bg-[#971A17]/30 rounded-full blur-2xl pointer-events-none" />
               <div>
-                <div className="w-12 h-12 rounded-2xl bg-[#00AA13] flex items-center justify-center mb-6">
+                <div className="w-12 h-12 rounded-2xl bg-[#971A17] flex items-center justify-center mb-6">
                   <Target className="w-6 h-6 text-white" />
                 </div>
-                <span className="text-xs font-bold uppercase tracking-widest text-[#00AA13]">
+                <span className="text-xs font-bold uppercase tracking-widest text-[#971A17]">
                   Visi Utama Kami
                 </span>
                 <p className="text-xl sm:text-2xl font-bold leading-snug mt-3">
@@ -291,7 +291,7 @@ export default function ProfilPage() {
           {/* 4. MISI ORGANISASI (Gaya Pill List Khas Gojek) */}
           <div className="mt-24 bg-[#101820] text-white rounded-[2.5rem] sm:rounded-[3.5rem] p-8 sm:p-14 lg:p-16">
             <div className="max-w-3xl mb-12">
-              <span className="text-xs font-extrabold uppercase tracking-widest text-[#00AA13] bg-[#00AA13]/15 px-4 py-1.5 rounded-full">
+              <span className="text-xs font-extrabold uppercase tracking-widest text-[#971A17] bg-[#971A17]/15 px-4 py-1.5 rounded-full">
                 Misi & Langkah Nyata
               </span>
               <h2 className="text-3xl sm:text-5xl font-black tracking-tight mt-4">
@@ -305,11 +305,11 @@ export default function ProfilPage() {
                   key={index}
                   className="bg-white/5 hover:bg-white/10 border border-white/10 rounded-[2rem] p-6 sm:p-8 flex items-start gap-5 transition-colors"
                 >
-                  <div className="w-10 h-10 rounded-full bg-[#00AA13] text-white font-black text-sm flex items-center justify-center shrink-0 mt-0.5">
+                  <div className="w-10 h-10 rounded-full bg-[#971A17] text-white font-black text-sm flex items-center justify-center shrink-0 mt-0.5">
                     <Check className="w-5 h-5 stroke-[3]" />
                   </div>
                   <div>
-                    <span className="text-xs font-bold text-[#00AA13] uppercase tracking-wider">
+                    <span className="text-xs font-bold text-[#971A17] uppercase tracking-wider">
                       Misi 0{index + 1}
                     </span>
                     <p className="text-base sm:text-lg text-slate-100 font-medium leading-relaxed mt-1">
@@ -324,7 +324,7 @@ export default function ProfilPage() {
           {/* 5. NILAI & BUDAYA ORGANISASI */}
           <div className="mt-24">
             <div className="text-center max-w-2xl mx-auto mb-12">
-              <span className="text-xs font-extrabold uppercase tracking-widest text-[#00AA13] bg-[#00AA13]/10 px-4 py-1.5 rounded-full">
+              <span className="text-xs font-extrabold uppercase tracking-widest text-[#971A17] bg-[#971A17]/10 px-4 py-1.5 rounded-full">
                 DNA Organisasi
               </span>
               <h2 className="text-3xl sm:text-5xl font-black tracking-tight mt-4">
@@ -358,7 +358,7 @@ export default function ProfilPage() {
           <div className="mt-24">
             <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
               <div>
-                <span className="text-xs font-extrabold uppercase tracking-widest text-[#00AA13] bg-[#00AA13]/10 px-4 py-1.5 rounded-full">
+                <span className="text-xs font-extrabold uppercase tracking-widest text-[#971A17] bg-[#971A17]/10 px-4 py-1.5 rounded-full">
                   Tim Penggerak
                 </span>
                 <h2 className="text-3xl sm:text-5xl font-black tracking-tight mt-4">
@@ -398,7 +398,7 @@ export default function ProfilPage() {
           </div>
 
           {/* 7. CTA BANNER BAWAH KHAS GOJEK */}
-          <div className="mt-24 bg-[#00AA13] text-white rounded-[2.5rem] sm:rounded-[3.5rem] p-8 sm:p-14 flex flex-col lg:flex-row items-center justify-between gap-8">
+          <div className="mt-24 bg-[#971A17] text-white rounded-[2.5rem] sm:rounded-[3.5rem] p-8 sm:p-14 flex flex-col lg:flex-row items-center justify-between gap-8">
             <div className="max-w-xl text-center lg:text-left">
               <h2 className="text-3xl sm:text-4xl font-black tracking-tight mb-3">
                 Siap berkolaborasi bersama {PROFIL_DATA.nama}?
