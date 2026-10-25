@@ -1,8 +1,8 @@
 import { NavItem, Berita } from "@/types";
 
 export const SCHOOL_INFO = {
-  name: "Kesantika Unnes",
-  shortName: "SMAN 1 Harapan",
+  name: "Keluarga Santri Batik Pekalongan",
+  shortName: "Kesantika",
   tagline: "Penyefong prabowo",
   address: "Jl. Pendidikan No. 45, Kota Bandung, Jawa Barat 40115",
   phone: "(022) 1234-5678",
@@ -11,11 +11,9 @@ export const SCHOOL_INFO = {
 
 export const NAV_LINKS: NavItem[] = [
   { label: "Beranda", href: "/" },
+  { label: "Fungsionaris", href: "/profil" },
   { label: "Profil", href: "/profil" },
-  { label: "Akademik", href: "/akademik" },
-  { label: "Fasilitas", href: "/fasilitas" },
-  { label: "Kesiswaan", href: "/kesiswaan" },
-  { label: "Berita", href: "/berita" },
+  { label: "Program Kerja", href: "/program-kerja" },
   { label: "Kontak", href: "/kontak" },
 ];
 

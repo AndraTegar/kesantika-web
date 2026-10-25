@@ -18,6 +18,9 @@ export const metadata: Metadata = {
     template: "%s | Kesantika UNNES", // %s otomatis terisi judul dari halaman lain
   },
   description: "Website resmi pengenalan profil dan informasi Organisasi Kesantika.",
+  icons: {
+    icon: "/images/logo.svg",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
