@@ -1,70 +1,135 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ArrowUpRight, ExternalLink, Calendar } from "lucide-react";
+import { SCHOOL_INFO } from "@/lib/constants";
 
-import {
-  ArrowRight,
-  ArrowUpRight,
-  BookOpen,
-  Users,
-  Trophy,
-  Building2,
-} from "lucide-react";
-import { SCHOOL_INFO, DUMMY_BERITA } from "@/lib/constants";
+// Komponen SVG Ikon Instagram
+function InstagramIcon({ className = "w-4 h-4" }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+    >
+      <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+      <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+    </svg>
+  );
+}
 
-export default function HomePage() {
-  // Statistik dengan 4 warna khas kartu Gojek
-  const stats = [
-    {
-      label: "Siswa Aktif",
-      value: "1.200+",
-      desc: "Generasi muda aktif yang siap berkarya dan berprestasi.",
-      icon: Users,
-      bg: "bg-[#971A17]", // Hijau Gojek
-    },
-    {
-      label: "Guru Tersertifikasi",
-      value: "85+",
-      desc: "Tenaga pendidik profesional, berpengalaman, dan berdedikasi.",
-      icon: BookOpen,
-      bg: "bg-[#00AED6]", // Biru Gojek
-    },
-    {
-      label: "Ekstrakurikuler",
-      value: "24",
-      desc: "Wadah pengembangan minat, bakat, kepemimpinan, dan kreativitas.",
-      icon: Trophy,
-      bg: "bg-[#93328E]", // Ungu Gojek
-    },
-    {
-      label: "Akreditasi Nasional",
-      value: "A (Unggul)",
-      desc: "Standar mutu pendidikan terbaik yang diakui secara nasional.",
-      icon: Building2,
-      bg: "bg-[#FF8000]", // Oranye Gojek
-    },
-  ];
+const INSTAGRAM_USERNAME = "kesantika_unnes";
+const INSTAGRAM_URL = "https://www.instagram.com/kesantika_unnes/";
+
+// TEMPEL URL JSON DARI BEHOLD.SO DI SINI:
+// Contoh: "https://feeds.behold.so/AbCdEf123456"
+const BEHOLD_FEED_URL = "https://feeds.behold.so/2TJ2CyHFueYJVzRmPu2z";
+
+interface IgPost {
+  id: string;
+  imageUrl: string;
+  caption: string;
+  date: string;
+  postUrl: string;
+  tag: string;
+}
+
+// Data cadangan jika URL Behold belum diisi atau sedang offline
+const FALLBACK_POSTS: IgPost[] = [
+  {
+    id: "1",
+    imageUrl: "/images/ig-post-1.jpg",
+    caption:
+      "Selamat datang keluarga baru Kesantika UNNES! Semoga menjadi wadah bertumbuh, berproses, dan berkarya bersama. ✨🔥 #KesantikaUNNES #UNNES",
+    date: "Terbaru",
+    postUrl: "https://www.instagram.com/p/DeyY7sTE_Sw/?img_index=1",
+    tag: "Kegiatan",
+  },
+  {
+    id: "2",
+    imageUrl: "/images/ig-post-2.jpg",
+    caption:
+      "Open Recruitment Pengurus & Anggota Baru telah resmi dibuka! Jangan lewatkan kesempatan untuk bergabung bersama kami tahun ini. 📌",
+    date: "Terbaru",
+    postUrl: "https://www.instagram.com/p/DewW8P2k0zp/?img_index=1",
+    tag: "Info Pendaftaran",
+  },
+  {
+    id: "3",
+    imageUrl: "/images/ig-post-3.jpg",
+    caption:
+      "Dokumentasi kegiatan rapat kerja dan upgrading pengurus periode ini. Satu langkah lebih dekat menuju kolaborasi yang berdampak! 🙌",
+    date: "Terbaru",
+    postUrl: "https://www.instagram.com/p/DemZp-Ek_nh/?img_index=1",
+    tag: "Dokumentasi",
+  },
+];
+
+// Fungsi pengambil data otomatis dari Instagram (Auto-Sync setiap 30 menit)
+async function getInstagramPosts(): Promise<IgPost[]> {
+  if (!BEHOLD_FEED_URL) return FALLBACK_POSTS;
+
+  try {
+    const res = await fetch(BEHOLD_FEED_URL, {
+      next: { revalidate: 1800 }, // 1800 detik = otomatis sinkronisasi tiap 30 menit
+    });
+
+    if (!res.ok) return FALLBACK_POSTS;
+
+    const data = await res.json();
+    const posts = Array.isArray(data) ? data : data.posts;
+
+    if (!posts || posts.length === 0) return FALLBACK_POSTS;
+
+    return posts.slice(0, 3).map((item: any) => ({
+      id: item.id,
+      // Jika post berupa video/reels, ambil thumbnailUrl-nya
+      imageUrl:
+        item.mediaType === "VIDEO"
+          ? item.thumbnailUrl || item.mediaUrl
+          : item.sizes?.medium?.mediaUrl || item.mediaUrl,
+      caption: item.caption || "Lihat postingan lengkapnya di Instagram kami.",
+      date: new Date(item.timestamp).toLocaleDateString("id-ID", {
+        day: "numeric",
+        month: "short",
+        year: "numeric",
+      }),
+      postUrl: item.permalink,
+      tag:
+        item.mediaType === "CAROUSEL_ALBUM"
+          ? "Album"
+          : item.mediaType === "VIDEO"
+            ? "Reels"
+            : "Postingan",
+    }));
+  } catch {
+    return FALLBACK_POSTS;
+  }
+}
+
+export default async function HomePage() {
+  const posts = await getInstagramPosts();
 
   return (
     <div className="bg-white text-[#101820]">
       {/* 1. HERO SECTION DENGAN BACKGROUND GAMBAR */}
       <section className="relative bg-[#101820] text-white py-28 lg:py-40 overflow-hidden">
-        {/* Gambar Background */}
         <Image
-          src="/images/utama-background.jpg" // Pastikan nama file sesuai dengan yang ada di public/images/
-          alt="Background Sekolah"
+          src="/images/utama-background.jpeg"
+          alt="Background Kesantika"
           fill
           priority
           className="object-cover object-center"
         />
 
-        {/* Overlay Gradasi Gelap Khas Gojek (Agar Teks Tetap Terbaca Jelas) */}
         <div className="absolute inset-0 bg-gradient-to-r from-[#101820]/95 via-[#101820]/80 to-[#101820]/40" />
 
-        {/* Konten Teks Hero (Diberi relative z-10 agar berada di atas gambar) */}
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-4xl">
-            
-
             <h1 className="text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight leading-[1.08] mb-6">
               Selamat Datang di{" "}
               <span className="text-[#BB9E5F]">{SCHOOL_INFO.name}</span>
@@ -77,149 +142,106 @@ export default function HomePage() {
             <div className="flex flex-wrap items-center gap-4">
               <Link
                 href="/ppdb"
-                className="bg-[#971A17] hover:bg-[#008f10] text-white font-bold px-8 py-4 rounded-full transition-colors inline-flex items-center gap-2 shadow-lg"
+                className="bg-[#971A17] hover:bg-[#7a1512] text-white font-bold px-8 py-4 rounded-full transition-colors inline-flex items-center gap-2 shadow-lg"
               >
-                Daftar PPDB Sekarang
+                Daftar Sekarang
                 <ArrowUpRight className="w-5 h-5" />
               </Link>
               <Link
                 href="/profil"
                 className="bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/20 text-white font-bold px-8 py-4 rounded-full transition-colors"
               >
-                Kenali Sekolah Kami
+                Tentang Kami
               </Link>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 2. STATISTIK SEKOLAH (4 Kartu Warna Khas Gojek) */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-24">
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
-          <div>
-            <span className="text-xs font-extrabold uppercase tracking-widest text-[#971A17]">
-              Skala & Kualitas Kami
-            </span>
-            <h2 className="text-3xl sm:text-5xl font-black tracking-tight mt-2">
-              Bertumbuh bersama dalam prestasi.
-            </h2>
-          </div>
-          <p className="text-slate-600 max-w-md text-sm sm:text-base">
-            Komitmen kami dalam menghadirkan ekosistem belajar yang unggul dan
-            mendukung potensi setiap siswa.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {stats.map((stat) => (
-            <div
-              key={stat.label}
-              className={`${stat.bg} text-white rounded-3xl p-8 flex flex-col justify-between min-h-[260px] hover:-translate-y-1.5 transition-transform duration-300`}
-            >
-              <div className="flex items-center justify-between">
-                <span className="bg-black/20 text-xs font-bold px-3.5 py-1.5 rounded-full">
-                  {stat.label}
-                </span>
-                <div className="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center">
-                  <stat.icon className="w-5 h-5" />
-                </div>
-              </div>
-
-              <div className="mt-10">
-                <p className="text-4xl sm:text-5xl font-black tracking-tight mb-2">
-                  {stat.value}
-                </p>
-                <p className="text-sm text-white/90 font-medium leading-relaxed">
-                  {stat.desc}
-                </p>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* 3. BERITA & AGENDA TERBARU */}
+      {/* 2. FEED POSTINGAN INSTAGRAM (AUTO-SYNC) */}
       <section className="bg-[#F4F6F8] py-20 lg:py-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-6">
             <div>
-              <span className="text-xs font-extrabold uppercase tracking-widest text-[#971A17]">
-                Kabar Terkini
-              </span>
-              <h2 className="text-3xl sm:text-5xl font-black tracking-tight mt-2">
-                Berita & Agenda Terbaru
+              <h2 className="text-3xl sm:text-5xl font-black tracking-tight">
+                Terbaru di Instagram
               </h2>
-              <p className="text-slate-600 mt-2 text-sm sm:text-base">
-                Kabar kegiatan dan prestasi terbaru dari lingkungan sekolah
+              <p className="text-slate-600 mt-2 text-sm sm:text-base max-w-xl">
+                Ikuti keseruan kegiatan, pengumuman, dan dokumentasi terbaru
+                kami langsung melalui Instagram resmi Kesantika.
               </p>
             </div>
 
-            <Link
-              href="/berita"
-              className="bg-[#101820] hover:bg-slate-800 text-white text-sm font-bold px-6 py-3.5 rounded-full inline-flex items-center gap-2 w-fit transition-colors"
+            <a
+              href={INSTAGRAM_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="bg-[#101820] hover:bg-[#971A17] text-white text-sm font-bold px-6 py-3.5 rounded-full inline-flex items-center gap-2.5 w-fit transition-colors shrink-0"
             >
-              Lihat Semua Berita
-              <ArrowRight className="w-4 h-4" />
-            </Link>
+              <InstagramIcon className="w-4 h-4" />
+              Ikuti Kami di Instagram
+              <ArrowUpRight className="w-4 h-4" />
+            </a>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {DUMMY_BERITA.map((berita) => (
-              <article
-                key={berita.id}
-                className="group bg-white rounded-3xl p-8 flex flex-col justify-between border border-slate-200/80 hover:border-[#101820] transition-colors"
+          {/* Grid 3 Kolom Post Instagram */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {posts.map((post) => (
+              <a
+                key={post.id}
+                href={post.postUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group bg-white rounded-3xl overflow-hidden border border-slate-200/80 hover:border-[#101820] transition-all duration-300 flex flex-col justify-between hover:-translate-y-1.5 shadow-xs"
               >
                 <div>
-                  <div className="flex items-center justify-between gap-4 mb-5">
-                    <span className="inline-block text-xs font-extrabold text-[#971A17] bg-[#971A17]/10 px-3.5 py-1.5 rounded-full">
-                      {berita.category}
+                  <div className="relative aspect-square w-full bg-slate-200 overflow-hidden">
+                    <Image
+                      src={post.imageUrl}
+                      alt={post.caption}
+                      fill
+                      unoptimized
+                      className="object-cover group-hover:scale-105 transition-transform duration-500"
+                    />
+
+                    <span className="absolute top-4 left-4 z-10 text-xs font-extrabold text-white bg-[#101820]/80 backdrop-blur-md px-3.5 py-1.5 rounded-full">
+                      {post.tag}
                     </span>
-                    <span className="text-xs font-semibold text-slate-400">
-                      {berita.publishedAt}
-                    </span>
+
+                    <div className="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-white/90 backdrop-blur-md text-[#101820] flex items-center justify-center group-hover:bg-[#971A17] group-hover:text-white transition-colors">
+                      <ExternalLink className="w-4 h-4" />
+                    </div>
                   </div>
 
-                  <h3 className="text-xl sm:text-2xl font-black text-[#101820] mb-3 group-hover:text-[#971A17] transition-colors">
-                    <Link href={`/berita/${berita.slug}`}>{berita.title}</Link>
-                  </h3>
+                  <div className="p-6">
+                    <div className="flex items-center justify-between text-xs font-bold text-slate-400 mb-3">
+                      <span className="text-[#101820]">@{INSTAGRAM_USERNAME}</span>
+                      <span className="inline-flex items-center gap-1">
+                        <Calendar className="w-3.5 h-3.5" />
+                        {post.date}
+                      </span>
+                    </div>
 
-                  <p className="text-sm sm:text-base text-slate-600 leading-relaxed mb-6">
-                    {berita.excerpt}
-                  </p>
+                    <p className="text-sm text-slate-600 leading-relaxed line-clamp-3">
+                      {post.caption}
+                    </p>
+                  </div>
                 </div>
 
-                <Link
-                  href={`/berita/${berita.slug}`}
-                  className="inline-flex items-center gap-1.5 text-sm font-extrabold text-[#101820] group-hover:text-[#971A17] transition-colors"
-                >
-                  Baca Selengkapnya
-                  <ArrowUpRight className="w-4 h-4" />
-                </Link>
-              </article>
+                <div className="px-6 pb-6 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-slate-500">
+                  <span className="inline-flex items-center gap-1.5 text-slate-400">
+                    <InstagramIcon className="w-3.5 h-3.5" />
+                    Instagram Resmi
+                  </span>
+
+                  <span className="text-[#971A17] group-hover:underline inline-flex items-center gap-1">
+                    Lihat Selengkapnya
+                    <ArrowUpRight className="w-3.5 h-3.5" />
+                  </span>
+                </div>
+              </a>
             ))}
           </div>
-        </div>
-      </section>
-
-      {/* 4. CTA BANNER BAWAH */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-        <div className="bg-[#971A17] text-white rounded-3xl p-8 sm:p-14 flex flex-col lg:flex-row items-center justify-between gap-8">
-          <div className="max-w-2xl text-center lg:text-left">
-            <h2 className="text-3xl sm:text-4xl font-black tracking-tight mb-3">
-              Siap menjadi bagian dari {SCHOOL_INFO.shortName}?
-            </h2>
-            <p className="text-white/90 text-base sm:text-lg font-medium">
-              Dapatkan informasi lengkap mengenai jalur pendaftaran, jadwal
-              seleksi, dan persyaratan PPDB tahun ini.
-            </p>
-          </div>
-          <Link
-            href="/ppdb"
-            className="bg-[#101820] hover:bg-slate-900 text-white font-bold px-8 py-4 rounded-full inline-flex items-center gap-2 shrink-0 transition-colors"
-          >
-            Info PPDB Lengkap
-            <ArrowUpRight className="w-5 h-5" />
-          </Link>
         </div>
       </section>
     </div>

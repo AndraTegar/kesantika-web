@@ -3,10 +3,10 @@ import { NavItem, Berita } from "@/types";
 export const SCHOOL_INFO = {
   name: "Keluarga Santri Batik Pekalongan",
   shortName: "Kesantika",
-  tagline: "Penyefong prabowo",
-  address: "Jl. Pendidikan No. 45, Kota Bandung, Jawa Barat 40115",
-  phone: "(022) 1234-5678",
-  email: "info@sman1harapan.sch.id",
+  tagline: "Satu Keluarga Untuk Pekalongan Jaya",
+  address: "Jl. Raya Banaran, Sekaran, Kec. Gunungpati, Kota Semarang, Jawa Tengah 50229",
+  phone: " +62 856-4509-8713 (Kalila)",
+  email: "kesantikaunnes2025@gmail.com",
 };
 
 export const NAV_LINKS: NavItem[] = [

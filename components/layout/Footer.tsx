@@ -1,7 +1,9 @@
 import Link from "next/link";
 import { SCHOOL_INFO, NAV_LINKS } from "@/lib/constants";
 
-export default function Footer() {
+export default async function Footer() {
+  "use cache";
+
   return (
     <footer className="bg-[#101820] text-slate-300 py-16 border-t border-white/10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-10">
