@@ -8,6 +8,7 @@ import {
   Wallet,
   ClipboardList,
 } from "lucide-react";
+import { getSiteData, Person } from "@/lib/site-data";
 
 export const metadata: Metadata = {
   title: "Fungsionaris",
@@ -15,145 +16,9 @@ export const metadata: Metadata = {
     "Kenali BPH dan seluruh fungsionaris Kesantika beserta departemen dan staffnya.",
 };
 
-type Person = {
-  nama: string;
-  jabatan: string;
-  inisial: string;
-  foto?: string;
-};
-
-type Department = {
-  nama: string;
-  deskripsi: string;
-  warna: string;
-  kadep: Person;
-  wakadep: Person;
-  staf: Person[];
-};
-
-const BPH = [
-  {
-    nama: "Najwa Sakinah",
-    jabatan: "Ketua Umum",
-    inisial: "N",
-    warna: "bg-[#971A17]",
-    foto: "/images/PH/Najwa.JPG", //Cari foto di resource 
-  },
-  {
-    nama: "Farkhan Kurniawan",
-    jabatan: "Wakil Ketua Umum",
-    inisial: "F",
-    warna: "bg-[#00AED6]",
-    foto: "/images/PH/Farkhan.JPG",
-  },
-];
-
-const SEKRETARIS = [
-  { nama: "Nafisah Khoirotuzzulfa", jabatan: "Sekretaris 1", inisial: "S", foto:"/images/PH/Sasha.jpg" },
-  { nama: "Dwi Nihlatuzzarina", jabatan: "Sekretaris 2", inisial: "A", foto:"/images/PH/Arina.jpg" },
-  { nama: "Aisyah Rahma N.", jabatan: "Sekretaris 3", inisial: "L", foto:"/images/PH/Lala.jpg" },
-];
-
-const BENDAHARA = [
-  { nama: "Livia Ayu Febriana", jabatan: "Bendahara 1", inisial: "L", foto:"/images/PH/Livia.jpg" },
-  { nama: "Ikkhil Ghina Nabila", jabatan: "Bendahara 2", inisial: "A", foto:"/images/PH/Ghina.jpg" },
-  { nama: "Habibatun Nisa", jabatan: "Bendahara 3", inisial: "H", foto:"/images/PH/Habiba.jpg" },
-];
-
-const DIVISI: Department[] = [
-  {
-    nama: "Ekokraf",
-    deskripsi: "Berperan untuk penjualan dan pembelian.",
-    warna: "bg-[#971A17]",
-    kadep: { nama: "Muhaammad Umdatus Salik", jabatan: "Kepala Departemen", inisial: "S", foto:"/images/Ekokraf/Salik.jpg" },
-    wakadep: { nama: "Fitria Maulida", jabatan: "Wakil Kepala Departemen", inisial: "F", foto:"/images/Ekokraf/Fitra.jpg" },
-    staf: [
-      { nama: "Khasanah Nurul Hajizah", jabatan: "Staff Ahli Departemen", inisial: "N", foto:"/images/Ekokraf/Nurul.jpg" },
-      { nama: "Fatikha Annisaushabra", jabatan: "Staff Departemen", inisial: "N", foto:"/images/Ekokraf/Fatikha.jpg" },
-      { nama: "Ayes Tsuraya Fairuzia", jabatan: "Staff Departemen", inisial: "A", foto:"/images/Ekokraf/Ayes.JPG" },
-      { nama: "Muhammad Rizqi Dinihari", jabatan: "Staff Departemen", inisial: "R", foto:"/images/Ekokraf/Dinihari.jpg"},
-      { nama: "M. Firdaus Nuzula", jabatan: "Staff Departemen", inisial: "I", foto:"/images/Ekokraf/Iyus.jpg"},
-      { nama: "Muhammad Rofiul Antoni", jabatan: "Staff Departemen", inisial: "A", foto:"/images/Ekokraf/Anton.jpg"},
-    ],
-  },
-  {
-    nama: "Medkraf",
-    deskripsi: "Menangani untuk menyebarkan informasi di media sosial.",
-    warna: "bg-[#00AED6]",
-    kadep: { nama: "Ananda Savitri", jabatan: "Kepala Departemen", inisial: "A", foto: "/images/Medkraf/Ananda.JPG" },
-    wakadep: { nama: "Ayu Kurnia", jabatan: "Wakil Kepala Departemen", inisial: "N", foto: "/images/Medkraf/Nia.jpg" },
-    staf: [
-      { nama: "Ananda Aulya Firdaus", jabatan: "Staff Departemen", inisial: "F", foto: "/images/Medkraf/Nanda.jpg" },
-      { nama: "M. Nayif Musthofa", jabatan: "Staff Departemen", inisial: "N", foto: "/images/Medkraf/Nayif.JPG" },
-      { nama: "Bagas Surya Adi Pratama", jabatan: "Staff Departemen", inisial: "B", foto: "/images/Medkraf/Bagas.JPG" },
-      { nama: "Muh. Isa Madani", jabatan: "Staff Departemen", inisial: "I", foto: "/images/Medkraf/Isa.JPG" },
-      { nama: "Syafiq Evan Al Hakeem", jabatan: "Staff Departemen", inisial: "E", foto: "/images/Medkraf/Evan.jpg" },
-    ],
-  },
-  {
-    nama: "Minat & Bakat",
-    deskripsi: "Mewadahi minat dan bakat fungsio dan masyarakat untuk dikembangkan",
-    warna: "bg-[#93328E]",
-    kadep: { nama: "Diva Maulana Farid", jabatan: "Kepala Departemen", inisial: "D", foto:"/images/Mikat/Diva.jpeg" },
-    wakadep: { nama: "Muhammad Miftah Abdullah", jabatan: "Wakil Kepala Departemen", inisial: "A", foto:"/images/Mikat/Abdul.jpeg" },
-    staf: [
-      { nama: "Sidqon Lutfi Andaffa", jabatan: "Staff Departemen", inisial: "L", foto:"/images/Mikat/Lutfi.jpeg" },
-      { nama: "Moh. Rifqi Hibatullah", jabatan: "Staff Departemen", inisial: "I", foto:"/images/Mikat/Ibat.jpeg" },
-      { nama: "M. Ridwan", jabatan: "Staff Departemen", inisial: "R", foto:"/images/Mikat/Ridwan.jpeg" },
-      { nama: "Azriel Badiaraja Purba", jabatan: "Staff Departemen", inisial: "R", foto:"/images/Mikat/Raja.jpeg" },
-      { nama: "Alif Fathi Thilal", jabatan: "Staff Departemen", inisial: "A", foto:"/images/Mikat/Alif.jpeg" },
-      { nama: "M. Reyhan Fillah Ar Rasyid", jabatan: "Staff Departemen", inisial: "R", foto:"/images/Mikat/Rehan.jpeg" },
-    ],
-  },
-  {
-    nama: "Public Relation",
-    deskripsi: "Menjalin hubungan eksternal organisasi.",
-    warna: "bg-[#FF8000]",
-    kadep: { nama: "Naila Manzila", jabatan: "Kepala Departemen", inisial: "N", foto:"/images/PR/Manzila.jpg" },
-    wakadep: { nama: "Adinda Dwi Rahma", jabatan: "Wakil Kepala Departemen", inisial: "D", foto:"/images/PR/Adinda.jpg" },
-    staf: [
-      { nama: "Haryatmo Dwi Setiaji", jabatan: "Staff Departemen", inisial: "A", foto:"/images/PR/Setiaji.jpg" },
-      { nama: "Kalila Syifa'", jabatan: "Staff Departemen", inisial: "L", foto:"/images/PR/Kalila.jpg" },
-      { nama: "Hasna Kamila", jabatan: "Staff Departemen", inisial: "K", foto:"/images/PR/Kala.jpg" },
-      { nama: "Arnika Syauqiya Yulieta", jabatan: "Staff Departemen", inisial: "A", foto:"/images/PR/Arnika.JPG" },
-      { nama: "Aqilah Nadiroh", jabatan: "Staff Departemen", inisial: "A", foto:"/images/PR/Aqilah.jpg" },
-    ],
-  },
-  {
-    nama: "Sosial Masyarakat",
-    deskripsi: "Menangani pengabdian ke masyarakat.",
-    warna: "bg-[#971A17]",
-    kadep: { nama: "Nadhifatul Asyifa'", jabatan: "Kepala Departemen", inisial: "N", foto:"/images/SOSMAS/Nadhifa.jpg" },
-    wakadep: { nama: "Zulfa Ida Eliza", jabatan: "Wakil Kepala Departemen", inisial: "Z", foto:"/images/SOSMAS/Eliz.JPG" },
-    staf: [
-      { nama: "Muh. Noval Adib", jabatan: "Staff Departemen", inisial: "N", foto:"/images/SOSMAS/Adib.jpg" },
-      { nama: "Mei Diana Rizkiwati", jabatan: "Staff Departemen", inisial: "M", foto:"/images/SOSMAS/Mei.jpg" },
-      { nama: "Eldisya Dwita Ulfatina", jabatan: "Staff Departemen", inisial: "E", foto:"/images/SOSMAS/Eldys.jpg" },
-      { nama: "Alya Qothrun Nada", jabatan: "Staff Departemen", inisial: "A", foto:"/images/SOSMAS/Alya.jpg" },
-      { nama: "Nur Aini Azzahra", jabatan: "Staff Departemen", inisial: "A", foto:"/images/SOSMAS/Azza.jpg" },
-    ],
-  },
-  {
-    nama: "PSDM",
-    deskripsi: "Mengembangkan dan memberdayakan masyarakat.",
-    warna: "bg-[#00AED6]",
-    kadep: { nama: "Muhammad Satriyo Nugroho", jabatan: "Kepala Departemen", inisial: "S", foto:"/images/PSDM/Satrio.jpeg" },
-    wakadep: { nama: "Amanda Attalia", jabatan: "Wakil Kepala Departemen", inisial: "A", foto:"/images/PSDM/Amanda.jpeg" },
-    staf: [
-      { nama: "Mayash Stefany", jabatan: "Staff Departemen", inisial: "M", foto:"/images/PSDM/Mayash.jpeg" },
-      { nama: "Aulia Fadhilah Azzahrah", jabatan: "Staff Departemen", inisial: "D", foto:"/images/PSDM/Dila.JPG" },
-      { nama: "Faizatin Naily", jabatan: "Staff Departemen", inisial: "N", foto:"/images/PSDM/Naily.jpg" },
-      { nama: "Muhammad Naufal Hanif", jabatan: "Staff Departemen", inisial: "H", foto:"/images/PSDM/Hanif.jpg" },
-      { nama: "Eka Prima Aji", jabatan: "Staff Departemen", inisial: "A", foto:"/images/PSDM/Aji.jpg" },
-    ],
-  },
-];
-
-
 function PersonCard({
   person,
   warna = "bg-[#101820]",
-  featured = false,
 }: {
   person: Person;
   warna?: string;
@@ -162,7 +27,7 @@ function PersonCard({
   return (
     <article className="group overflow-hidden rounded-2xl border border-slate-200 bg-white transition-all duration-300 hover:-translate-y-1 hover:border-[#971A17] hover:shadow-xl">
       {/* FOTO PROFIL */}
-        <div className="relative aspect-[3/4] overflow-hidden bg-[#F4F6F8]">
+      <div className="relative aspect-[3/4] overflow-hidden bg-[#F4F6F8]">
         {person.foto ? (
           <Image
             src={person.foto}
@@ -173,7 +38,9 @@ function PersonCard({
           />
         ) : (
           <div className="absolute inset-0 flex items-center justify-center">
-            <div className={`flex h-24 w-24 items-center justify-center rounded-full ${warna} text-3xl font-black text-white`}>
+            <div
+              className={`flex h-24 w-24 items-center justify-center rounded-full ${warna} text-3xl font-black text-white`}
+            >
               {person.inisial}
             </div>
           </div>
@@ -202,8 +69,15 @@ function PersonCard({
   );
 }
 
+export default async function FungsionarisPage() {
+  const siteData = await getSiteData();
+  const {
+    bph: BPH,
+    sekretaris: SEKRETARIS,
+    bendahara: BENDAHARA,
+    divisi: DIVISI,
+  } = siteData.fungsionaris;
 
-export default function FungsionarisPage() {
   return (
     <main className="overflow-hidden bg-white text-[#101820]">
       {/* HERO */}
@@ -246,7 +120,10 @@ export default function FungsionarisPage() {
       </section>
 
       {/* BPH */}
-      <section id="bph" className="scroll-mt-8 px-4 py-20 sm:px-6 lg:px-8 lg:py-24">
+      <section
+        id="bph"
+        className="scroll-mt-8 px-4 py-20 sm:px-6 lg:px-8 lg:py-24"
+      >
         <div className="mx-auto max-w-7xl">
           <div className="mb-12">
             <span className="rounded-full bg-[#971A17]/10 px-4 py-1.5 text-xs font-extrabold uppercase tracking-widest text-[#971A17]">
@@ -256,23 +133,27 @@ export default function FungsionarisPage() {
               Pengurus Inti
             </h2>
             <p className="mt-4 max-w-2xl leading-relaxed text-slate-600">
-              Tim yang mengarahkan organisasi dan menjaga hubungan anggota
-              serta mengarahkan kegiatan agar berjalan dengan benar.
+              Tim yang mengarahkan organisasi dan menjaga hubungan anggota serta
+              mengarahkan kegiatan agar berjalan dengan benar.
             </p>
           </div>
 
           {/* Ketua dan Wakil */}
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
-            {BPH.map((person) => (
+            {BPH.map((person, idx) => (
               <div
-                key={person.jabatan}
+                key={`${person.jabatan}-${idx}`}
                 className="rounded-[2rem] border border-slate-200 bg-[#F4F6F8] p-5 sm:p-8"
               >
                 <div className="mb-5 flex items-center gap-2 text-xs font-extrabold uppercase tracking-widest text-[#971A17]">
                   <Crown className="h-4 w-4" />
                   Pimpinan Organisasi
                 </div>
-                <PersonCard person={person} warna={person.warna} featured />
+                <PersonCard
+                  person={person}
+                  warna={person.warna || "bg-[#971A17]"}
+                  featured
+                />
               </div>
             ))}
           </div>
@@ -286,14 +167,16 @@ export default function FungsionarisPage() {
                 </div>
                 <div>
                   <h3 className="text-xl font-black">Kesekretariatan</h3>
-                  <p className="text-sm text-slate-500">3 fungsionaris</p>
+                  <p className="text-sm text-slate-500">
+                    {SEKRETARIS.length} fungsionaris
+                  </p>
                 </div>
               </div>
 
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
                 {SEKRETARIS.map((person, index) => (
                   <PersonCard
-                    key={person.jabatan}
+                    key={`${person.jabatan}-${index}`}
                     person={person}
                     warna={index === 1 ? "bg-[#93328E]" : "bg-[#971A17]"}
                   />
@@ -308,14 +191,16 @@ export default function FungsionarisPage() {
                 </div>
                 <div>
                   <h3 className="text-xl font-black">Kebendaharaan</h3>
-                  <p className="text-sm text-slate-500">3 fungsionaris</p>
+                  <p className="text-sm text-slate-500">
+                    {BENDAHARA.length} fungsionaris
+                  </p>
                 </div>
               </div>
 
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
                 {BENDAHARA.map((person, index) => (
                   <PersonCard
-                    key={person.jabatan}
+                    key={`${person.jabatan}-${index}`}
                     person={person}
                     warna={index === 1 ? "bg-[#FF8000]" : "bg-[#00AED6]"}
                   />
@@ -327,7 +212,10 @@ export default function FungsionarisPage() {
       </section>
 
       {/* DIVISI */}
-      <section id="divisi" className="scroll-mt-8 bg-[#F4F6F8] px-4 py-20 sm:px-6 lg:px-8 lg:py-24">
+      <section
+        id="divisi"
+        className="scroll-mt-8 bg-[#F4F6F8] px-4 py-20 sm:px-6 lg:px-8 lg:py-24"
+      >
         <div className="mx-auto max-w-7xl">
           <div className="mb-14">
             <span className="rounded-full bg-[#971A17]/10 px-4 py-1.5 text-xs font-extrabold uppercase tracking-widest text-[#971A17]">
@@ -337,8 +225,9 @@ export default function FungsionarisPage() {
               Bergerak dalam satu keluarga.
             </h2>
             <p className="mt-4 max-w-2xl leading-relaxed text-slate-600">
-              Setiap divisi memiliki pimpinan dan staff dengan peran masing-masing
-              untuk menjalankan tujuan dan program kerja Kesantika.
+              Setiap divisi memiliki pimpinan dan staff dengan peran
+              masing-masing untuk menjalankan tujuan dan program kerja
+              Kesantika.
             </p>
           </div>
 
@@ -361,9 +250,7 @@ export default function FungsionarisPage() {
                       <p className="text-xs font-extrabold uppercase tracking-widest text-[#971A17]">
                         Departemen 0{index + 1}
                       </p>
-                      <h3 className="mt-1 text-2xl font-black">
-                        {divisi.nama}
-                      </h3>
+                      <h3 className="mt-1 text-2xl font-black">{divisi.nama}</h3>
                     </div>
                   </div>
                   <p className="max-w-xl text-sm leading-relaxed text-slate-600">
@@ -378,10 +265,7 @@ export default function FungsionarisPage() {
                       Pimpinan Departemen
                     </h4>
                     <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                      <PersonCard
-                        person={divisi.kadep}
-                        warna={divisi.warna}
-                      />
+                      <PersonCard person={divisi.kadep} warna={divisi.warna} />
                       <PersonCard
                         person={divisi.wakadep}
                         warna="bg-[#101820]"

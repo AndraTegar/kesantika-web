@@ -1,0 +1,44 @@
+{
+  "schoolInfo": {
+    "name": "Kesantika UNNES",
+    "shortName": "Kesantika",
+    "tagline": "Wadah Pengembangan Potensi, Karakter, dan Kolaborasi Mahasiswa Universitas Negeri Semarang",
+    "address": "Kampus Sekaran, Universitas Negeri Semarang (UNNES), Gunungpati, Semarang",
+    "phone": "+62 812-3456-7890",
+    "email": "kesantika@mail.unnes.ac.id",
+    "instagramUsername": "kesantika_unnes",
+    "instagramUrl": "https://www.instagram.com/kesantika_unnes/"
+  },
+  "instagramPosts": [
+    {
+      "id": "1",
+      "imageUrl": "/images/ig-post-1.jpg",
+      "caption": "Selamat datang keluarga baru Kesantika UNNES! Semoga menjadi wadah bertumbuh, berproses, dan berkarya bersama. ✨🔥 #KesantikaUNNES #UNNES",
+      "date": "2 Hari yang lalu",
+      "likes": "142",
+      "comments": "18",
+      "postUrl": "https://www.instagram.com/p/DeyY7sTE_Sw/?img_index=1",
+      "tag": "Kegiatan"
+    },
+    {
+      "id": "2",
+      "imageUrl": "/images/ig-post-2.jpg",
+      "caption": "Open Recruitment Pengurus & Anggota Baru telah resmi dibuka! Jangan lewatkan kesempatan untuk bergabung bersama kami tahun ini. 📌",
+      "date": "5 Hari yang lalu",
+      "likes": "215",
+      "comments": "34",
+      "postUrl": "https://www.instagram.com/p/DewW8P2k0zp/?img_index=1",
+      "tag": "Info Pendaftaran"
+    },
+    {
+      "id": "3",
+      "imageUrl": "/images/ig-post-3.jpg",
+      "caption": "Dokumentasi kegiatan rapat kerja dan upgrading pengurus periode ini. Satu langkah lebih dekat menuju kolaborasi yang berdampak! 🙌",
+      "date": "1 Minggu yang lalu",
+      "likes": "189",
+      "comments": "12",
+      "postUrl": "https://www.instagram.com/p/DemZp-Ek_nh/?img_index=1",
+      "tag": "Dokumentasi"
+    }
+  ]
+}
