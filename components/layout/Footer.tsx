@@ -1,8 +1,12 @@
 import Link from "next/link";
-import { SCHOOL_INFO, NAV_LINKS } from "@/lib/constants";
+import { Lock } from "lucide-react";
+import { NAV_LINKS } from "@/lib/constants";
+import { getSiteData } from "@/lib/site-data";
 
 export default async function Footer() {
   "use cache";
+  const siteData = await getSiteData();
+  const SCHOOL_INFO = siteData.schoolInfo;
 
   return (
     <footer className="bg-[#101820] text-slate-300 py-16 border-t border-white/10">
@@ -24,7 +28,7 @@ export default async function Footer() {
               <li key={item.href}>
                 <Link
                   href={item.href}
-                  className="hover:text-[#971A17] transition-colors"
+                  className="hover:text-[#BB9E5F] transition-colors"
                 >
                   {item.label}
                 </Link>
@@ -42,8 +46,19 @@ export default async function Footer() {
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-white/10 mt-12 pt-8 text-center text-xs text-slate-500">
-        © {new Date().getFullYear()} {SCHOOL_INFO.name}. Hak Cipta Dilindungi.
+      {/* Baris Bawah: Copyright & Tombol Login Admin */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-white/10 mt-12 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+        <p>
+          © {new Date().getFullYear()} {SCHOOL_INFO.name}. Hak Cipta Dilindungi.
+        </p>
+
+        <Link
+          href="/admin"
+          className="inline-flex items-center gap-1.5 text-slate-400 hover:text-[#BB9E5F] bg-white/5 hover:bg-white/10 border border-white/10 px-4 py-2 rounded-full font-bold transition-colors"
+        >
+          <Lock className="w-3.5 h-3.5" />
+          <span>Portal Admin</span>
+        </Link>
       </div>
     </footer>
   );

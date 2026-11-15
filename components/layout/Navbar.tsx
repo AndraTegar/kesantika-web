@@ -1,13 +1,25 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
-import { Menu, X, School } from "lucide-react";
+import { Menu, X, GraduationCap } from "lucide-react";
 import { NAV_LINKS, SCHOOL_INFO } from "@/lib/constants";
+import { getSiteData } from "@/lib/site-data";
 import Image from "next/image";
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
+  const [shortName, setShortName] = useState(SCHOOL_INFO.shortName);
+
+  useEffect(() => {
+    getSiteData()
+      .then((data) => {
+        if (data?.schoolInfo?.shortName) {
+          setShortName(data.schoolInfo.shortName);
+        }
+      })
+      .catch(() => {});
+  }, []);
 
   return (
     <header className="sticky top-0 z-50 bg-[#BB9E5F] text-white border-b border-white/10">
@@ -21,7 +33,7 @@ export default function Navbar() {
             height={48}
             className="object-contain"
           />
-          <span className="text-xl tracking-tight">{SCHOOL_INFO.shortName}</span>
+          <span className="text-xl tracking-tight">{shortName}</span>
         </Link>
 
         {/* Menu Desktop */}
@@ -36,10 +48,10 @@ export default function Navbar() {
             </Link>
           ))}
           <Link
-            href="/open-recruitment"
-            className="bg-[#971A17] hover:bg-[#008f10] text-white text-sm font-bold px-5 py-2.5 rounded-full transition-colors"
+            href="/ppdb"
+            className="bg-[#971A17] hover:bg-[#7a1512] text-white text-sm font-bold px-5 py-2.5 rounded-full transition-colors"
           >
-            Open Recruitment
+            Info Pendaftaran
           </Link>
         </nav>
 
@@ -55,23 +67,23 @@ export default function Navbar() {
 
       {/* Menu Mobile */}
       {isOpen && (
-        <div className="md:hidden bg-[#971A17] border-b border-white/10 px-4 pt-2 pb-6 space-y-3">
+        <div className="md:hidden bg-[#101820] border-b border-white/10 px-4 pt-2 pb-6 space-y-3">
           {NAV_LINKS.map((item) => (
             <Link
               key={item.href}
               href={item.href}
               onClick={() => setIsOpen(false)}
-              className="block py-2 text-sm font-bold text-slate-200 hover:text-[#971A17]"
+              className="block py-2 text-sm font-bold text-slate-200 hover:text-[#BB9E5F]"
             >
               {item.label}
             </Link>
           ))}
           <Link
-            href="/open-recruitment"
+            href="/ppdb"
             onClick={() => setIsOpen(false)}
             className="block w-full text-center bg-[#971A17] text-white text-sm font-bold py-3 rounded-full mt-2"
           >
-            Open Recruitment
+            Info Pendaftaran
           </Link>
         </div>
       )}

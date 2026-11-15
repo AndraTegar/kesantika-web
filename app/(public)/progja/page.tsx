@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
-import { PROGRAM_KERJA } from "@/lib/progja";
+import { getSiteData } from "@/lib/site-data";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -17,8 +17,10 @@ export const metadata: Metadata = {
     "Jelajahi program kerja Kesantika, dokumentasi kegiatan, dan kontribusi organisasi.",
 };
 
+export default async function ProgramKerjaPage() {
+  const siteData = await getSiteData();
+  const PROGRAM_KERJA = siteData.programKerja;
 
-export default function ProgramKerjaPage() {
   return (
     <main className="overflow-hidden bg-white text-[#101820]">
       {/* HERO */}
@@ -81,18 +83,17 @@ export default function ProgramKerjaPage() {
             </div>
 
             <p className="max-w-md text-sm leading-relaxed text-slate-600 sm:text-base">
-              Dua belas rangkaian program kerja yang disertai informasi,
-              keterangan, dan dokumentasi kegiatan.
+              Rangkaian program kerja yang disertai informasi, keterangan, dan
+              dokumentasi kegiatan.
             </p>
           </div>
 
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {PROGRAM_KERJA.map((program) => (
               <article
-                key={program.nomor}
+                key={program.slug}
                 className="group overflow-hidden rounded-[2rem] border border-slate-200 bg-white transition-all duration-300 hover:-translate-y-1.5 hover:border-[#101820] hover:shadow-xl"
               >
-                
                 {/* AREA DOKUMENTASI */}
                 <div className="relative aspect-[16/10] overflow-hidden bg-[#F4F6F8]">
                   {program.foto ? (
@@ -113,11 +114,14 @@ export default function ProgramKerjaPage() {
                   )}
 
                   <span
-                    className={`absolute right-5 top-5 flex h-11 w-11 items-center justify-center rounded-full ${program.warna} text-sm font-black text-white shadow-lg`}
+                    className={`absolute right-5 top-5 flex h-11 w-11 items-center justify-center rounded-full ${
+                      program.warna || "bg-[#971A17]"
+                    } text-sm font-black text-white shadow-lg`}
                   >
                     {program.nomor}
                   </span>
                 </div>
+
                 {/* INFORMASI PROGRAM */}
                 <div className="p-7 sm:p-8">
                   <span className="inline-block rounded-full bg-[#971A17]/10 px-3 py-1.5 text-xs font-extrabold text-[#971A17]">
@@ -171,8 +175,8 @@ export default function ProgramKerjaPage() {
             </h2>
 
             <p className="mt-4 leading-relaxed text-white/90">
-              Nantikan dokumentasi dan informasi lengkap dari berbagai
-              kegiatan Kesantika.
+              Nantikan dokumentasi dan informasi lengkap dari berbagai kegiatan
+              Kesantika.
             </p>
           </div>
 

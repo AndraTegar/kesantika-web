@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
-import { SCHOOL_INFO } from "@/lib/constants";
+import { getSiteData } from "@/lib/site-data";
 import {
   Target,
   Award,
@@ -111,8 +111,12 @@ const STRUKTUR_PENGURUS = [
 // ==========================================
 // KOMPONEN UTAMA
 // ==========================================
+export default function ProfilPage() 
+  // Pada app/(public)/profil/page.tsx
+export default async function ProfilPage() {
+  const siteData = await getSiteData();
+  const SCHOOL_INFO = siteData.schoolInfo;
 
-export default function ProfilPage() {
   return (
     <div className="bg-white text-[#101820]">
       {/* 1. HERO SECTION DENGAN BACKGROUND GAMBAR */}

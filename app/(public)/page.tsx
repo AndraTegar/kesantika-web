@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, ExternalLink, Calendar } from "lucide-react";
-import { SCHOOL_INFO } from "@/lib/constants";
+import { getSiteData } from "@/lib/site-data";
 
 // Komponen SVG Ikon Instagram
 function InstagramIcon({ className = "w-4 h-4" }: { className?: string }) {
@@ -22,11 +22,7 @@ function InstagramIcon({ className = "w-4 h-4" }: { className?: string }) {
   );
 }
 
-const INSTAGRAM_USERNAME = "kesantika_unnes";
-const INSTAGRAM_URL = "https://www.instagram.com/kesantika_unnes/";
-
 // TEMPEL URL JSON DARI BEHOLD.SO DI SINI:
-// Contoh: "https://feeds.behold.so/AbCdEf123456"
 const BEHOLD_FEED_URL = "https://feeds.behold.so/2TJ2CyHFueYJVzRmPu2z";
 
 interface IgPost {
@@ -38,7 +34,6 @@ interface IgPost {
   tag: string;
 }
 
-// Data cadangan jika URL Behold belum diisi atau sedang offline
 const FALLBACK_POSTS: IgPost[] = [
   {
     id: "1",
@@ -69,13 +64,12 @@ const FALLBACK_POSTS: IgPost[] = [
   },
 ];
 
-// Fungsi pengambil data otomatis dari Instagram (Auto-Sync setiap 30 menit)
 async function getInstagramPosts(): Promise<IgPost[]> {
   if (!BEHOLD_FEED_URL) return FALLBACK_POSTS;
 
   try {
     const res = await fetch(BEHOLD_FEED_URL, {
-      next: { revalidate: 1800 }, // 1800 detik = otomatis sinkronisasi tiap 30 menit
+      next: { revalidate: 1800 },
     });
 
     if (!res.ok) return FALLBACK_POSTS;
@@ -87,7 +81,6 @@ async function getInstagramPosts(): Promise<IgPost[]> {
 
     return posts.slice(0, 3).map((item: any) => ({
       id: item.id,
-      // Jika post berupa video/reels, ambil thumbnailUrl-nya
       imageUrl:
         item.mediaType === "VIDEO"
           ? item.thumbnailUrl || item.mediaUrl
@@ -112,6 +105,11 @@ async function getInstagramPosts(): Promise<IgPost[]> {
 }
 
 export default async function HomePage() {
+  // Ambil data dari database Supabase (Admin)
+  const siteData = await getSiteData();
+  const SCHOOL_INFO = siteData.schoolInfo;
+
+  // Ambil data postingan IG
   const posts = await getInstagramPosts();
 
   return (
@@ -158,7 +156,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 2. FEED POSTINGAN INSTAGRAM (AUTO-SYNC) */}
+      {/* 2. FEED POSTINGAN INSTAGRAM */}
       <section className="bg-[#F4F6F8] py-20 lg:py-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-6">
@@ -173,7 +171,7 @@ export default async function HomePage() {
             </div>
 
             <a
-              href={INSTAGRAM_URL}
+              href={SCHOOL_INFO.instagramUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="bg-[#101820] hover:bg-[#971A17] text-white text-sm font-bold px-6 py-3.5 rounded-full inline-flex items-center gap-2.5 w-fit transition-colors shrink-0"
@@ -184,7 +182,6 @@ export default async function HomePage() {
             </a>
           </div>
 
-          {/* Grid 3 Kolom Post Instagram */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {posts.map((post) => (
               <a
@@ -215,7 +212,9 @@ export default async function HomePage() {
 
                   <div className="p-6">
                     <div className="flex items-center justify-between text-xs font-bold text-slate-400 mb-3">
-                      <span className="text-[#101820]">@{INSTAGRAM_USERNAME}</span>
+                      <span className="text-[#101820]">
+                        @{SCHOOL_INFO.instagramUsername}
+                      </span>
                       <span className="inline-flex items-center gap-1">
                         <Calendar className="w-3.5 h-3.5" />
                         {post.date}
