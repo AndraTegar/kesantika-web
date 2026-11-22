@@ -219,22 +219,6 @@ export default function AdminLoginPage() {
             )}
           </button>
         </form>
-
-        {/* Info Sesi & Token CSRF Aktif */}
-        <div className="mt-8 pt-5 border-t border-white/10 flex items-center justify-between text-[11px] text-slate-400">
-          <div className="flex items-center gap-1.5">
-            <ShieldCheck className="w-4 h-4 text-emerald-400" />
-            <span>CSRF Token Active</span>
-          </div>
-          <div className="flex items-center gap-1.5 font-mono text-slate-500">
-            <KeyRound className="w-3.5 h-3.5 text-[#BB9E5F]" />
-            <span>
-              {loadingCsrf
-                ? "Generating..."
-                : `SID:${sessionId} / ${csrfToken.slice(0, 8)}...`}
-            </span>
-          </div>
-        </div>
       </div>
 
       <div className="relative z-10 text-center text-xs text-slate-500 pb-2">
