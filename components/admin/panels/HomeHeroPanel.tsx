@@ -10,6 +10,7 @@ import {
   RotateCcw,
   ArrowUpRight,
   MousePointerClick,
+  Link2,
 } from "lucide-react";
 import { HomeHeroData, SiteData } from "@/lib/site-data";
 import { inputClass } from "../types";
@@ -18,6 +19,23 @@ import { useAdmin } from "../AdminContext";
 
 const MAX_FILE_SIZE = 500 * 1024; // 500 KB
 const DEFAULT_HERO_BG = "/images/utama-background.jpeg";
+
+function normalizeActionUrl(rawUrl: string): string {
+  const trimmed = rawUrl.trim();
+  if (!trimmed) return "";
+  if (
+    trimmed.startsWith("/") ||
+    trimmed.startsWith("#") ||
+    /^https?:\/\//i.test(trimmed)
+  ) {
+    return trimmed;
+  }
+  // Jika admin menempel "drive.google.com/..." tanpa "https://"
+  if (trimmed.includes(".")) {
+    return `https://${trimmed}`;
+  }
+  return trimmed;
+}
 
 interface HomeHeroPanelProps {
   homeHero: HomeHeroData;
@@ -81,7 +99,20 @@ export default memo(function HomeHeroPanel({
         body: formData,
       });
 
-      const result = await res.json();
+      const rawText = await res.text();
+      let result: { url?: string; error?: string } = {};
+
+      try {
+        result = JSON.parse(rawText);
+      } catch {
+        await showErrorAlert(
+          `Error Server (${res.status})`,
+          res.status === 404
+            ? "Endpoint /api/upload tidak ditemukan."
+            : "Server mengembalikan respons tidak valid saat mengunggah gambar.",
+        );
+        return;
+      }
 
       if (!res.ok || !result.url) {
         await showErrorAlert(
@@ -109,6 +140,12 @@ export default memo(function HomeHeroPanel({
   const previewHighlight = homeHero.highlight || schoolInfo.name;
   const previewSubtitle = homeHero.subtitle || schoolInfo.tagline;
   const previewBg = homeHero.backgroundImage || DEFAULT_HERO_BG;
+
+  const normalizedPrimaryUrl = normalizeActionUrl(homeHero.primaryBtnUrl || "");
+  const isExternalPrimary = /^https?:\/\//i.test(normalizedPrimaryUrl);
+  const isGoogleDriveLink = /drive\.google\.com|docs\.google\.com/i.test(
+    normalizedPrimaryUrl,
+  );
 
   return (
     <div className="space-y-6">
@@ -267,17 +304,17 @@ export default memo(function HomeHeroPanel({
         </div>
       </div>
 
-      {/* BAGIAN 2: PENGATURAN TOMBOL CTA */}
+      {/* BAGIAN 2: PENGATURAN LINK PENDAFTARAN & TOMBOL AKSI */}
       <div className="bg-white rounded-lg border border-[#dfe3e8] shadow-xs overflow-hidden">
         <div className="px-6 py-4 border-b border-[#dfe3e8] flex items-center gap-2.5">
           <MousePointerClick className="w-4 h-4 text-[#BA9A58]" />
           <h2 className="text-base font-bold text-[#212b36]">
-            Tombol Aksi Beranda
+            Link Pendaftaran & Tombol Aksi Beranda
           </h2>
         </div>
 
-        <div className="p-6 space-y-4">
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div className="p-6 space-y-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-[#dfe3e8]">
             <div>
               <label className="block text-xs font-semibold text-[#212b36] mb-1.5">
                 Label Tombol Utama (Merah)
@@ -290,25 +327,50 @@ export default memo(function HomeHeroPanel({
                 className={inputClass}
               />
             </div>
-
             <div>
               <label className="block text-xs font-semibold text-[#212b36] mb-1.5">
-                Link Tujuan Tombol Utama
+                URL Pendaftaran
               </label>
-              <input
-                type="text"
-                placeholder="Contoh: /kontak atau https://..."
-                value={homeHero.primaryBtnUrl || ""}
-                onChange={(e) => updateField("primaryBtnUrl", e.target.value)}
-                className={`${inputClass} font-mono text-xs`}
-              />
+              <div className="flex items-center gap-2">
+                <input
+                  type="text"
+                  placeholder="https://drive.google.com/drive/folders/..."
+                  value={homeHero.primaryBtnUrl || ""}
+                  onChange={(e) => updateField("primaryBtnUrl", e.target.value)}
+                  onBlur={(e) =>
+                    updateField(
+                      "primaryBtnUrl",
+                      normalizeActionUrl(e.target.value),
+                    )
+                  }
+                  className={`${inputClass} font-mono text-xs flex-1`}
+                />
+
+                {normalizedPrimaryUrl && (
+                  <a
+                    href={normalizedPrimaryUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title="Tes buka tautan di tab baru"
+                    className="px-3 py-2 rounded-md border border-[#dfe3e8] bg-white hover:border-[#BA9A58] text-[#212b36] hover:text-[#BA9A58] text-xs font-semibold inline-flex items-center gap-1 transition-colors shrink-0"
+                  >
+                    Tes
+                    <ExternalLink className="w-3.5 h-3.5" />
+                  </a>
+                )}
+              </div>
             </div>
+            <p className="text-[11px] text-[#637381] leading-relaxed">
+              Pastikan akses Google Drive diatur ke{" "}
+              <em>Siapa saja yang memiliki link</em>.
+            </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-[#dfe3e8]">
+          {/* Tombol Kedua */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-[#dfe3e8]">
             <div>
               <label className="block text-xs font-semibold text-[#212b36] mb-1.5">
-                Label Tombol Kedua (Transparan)
+                Label Tombol Kedua
               </label>
               <input
                 type="text"
@@ -327,13 +389,20 @@ export default memo(function HomeHeroPanel({
               </label>
               <input
                 type="text"
-                placeholder="Contoh: /profil"
+                placeholder="Contoh: /profil atau https://..."
                 value={homeHero.secondaryBtnUrl || ""}
                 onChange={(e) => updateField("secondaryBtnUrl", e.target.value)}
+                onBlur={(e) =>
+                  updateField(
+                    "secondaryBtnUrl",
+                    normalizeActionUrl(e.target.value),
+                  )
+                }
                 className={`${inputClass} font-mono text-xs`}
               />
             </div>
           </div>
+
           <p className="text-[11px] text-[#637381]">
             Kosongkan label tombol jika ingin menyembunyikan tombol tersebut
             dari Hero Beranda.

@@ -8,14 +8,8 @@ import AdminHeader from "@/components/admin/AdminHeader";
 import IdleCountdown from "@/components/admin/IdleCountdown";
 
 function DashboardShell({ children }: { children: React.ReactNode }) {
-  const {
-    data,
-    isDirty,
-    status,
-    setStatus,
-    performLogout,
-    lastActivityRef,
-  } = useAdmin();
+  const { data, isDirty, status, setStatus, performLogout, lastActivityRef } =
+    useAdmin();
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
 
@@ -53,8 +47,8 @@ function DashboardShell({ children }: { children: React.ReactNode }) {
                 status.type === "success"
                   ? "bg-emerald-50 text-emerald-900 border-emerald-200"
                   : status.type === "error"
-                  ? "bg-red-50 text-red-900 border-red-200"
-                  : "bg-indigo-50 text-indigo-900 border-indigo-200"
+                    ? "bg-red-50 text-red-900 border-red-200"
+                    : "bg-indigo-50 text-indigo-900 border-indigo-200"
               }`}
             >
               <div className="flex items-center gap-2.5">
