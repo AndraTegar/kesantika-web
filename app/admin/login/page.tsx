@@ -222,9 +222,7 @@ export default function AdminLoginPage() {
       </div>
 
       <div className="relative z-10 text-center text-xs text-slate-500 pb-2">
-        <p>
-          © {new Date().getFullYear()} {SCHOOL_INFO.name}. Hak Cipta Dilindungi.
-        </p>
+        <p>© 2026 {SCHOOL_INFO.name}. Hak Cipta Dilindungi.</p>
       </div>
     </div>
   );

@@ -12,6 +12,7 @@ import {
   Image as ImageIcon,
   Sparkles,
 } from "lucide-react";
+export const instant = false;
 
 type Props = {
   params: Promise<{
