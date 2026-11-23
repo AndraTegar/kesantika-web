@@ -140,26 +140,63 @@ export default async function HomePage() {
               {heroSubtitle}
             </p>
 
-            <div className="flex flex-wrap items-center gap-4">
-              {HOME_HERO.primaryBtnText && (
-                <Link
-                  href={HOME_HERO.primaryBtnUrl || "/"}
-                  className="bg-[#971A17] hover:bg-[#7a1512] text-white font-bold px-8 py-4 rounded-full transition-colors inline-flex items-center gap-2 shadow-lg"
-                >
-                  {HOME_HERO.primaryBtnText}
-                  <ArrowUpRight className="w-5 h-5" />
-                </Link>
-              )}
+            {(() => {
+              const primaryHref = normalizeHref(
+                HOME_HERO.primaryBtnUrl,
+                "/kontak",
+              );
+              const isPrimaryExternal = /^https?:\/\//i.test(primaryHref);
 
-              {HOME_HERO.secondaryBtnText && (
-                <Link
-                  href={HOME_HERO.secondaryBtnUrl || "/profil"}
-                  className="bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/20 text-white font-bold px-8 py-4 rounded-full transition-colors"
-                >
-                  {HOME_HERO.secondaryBtnText}
-                </Link>
-              )}
-            </div>
+              const secondaryHref = normalizeHref(
+                HOME_HERO.secondaryBtnUrl,
+                "/profil",
+              );
+              const isSecondaryExternal = /^https?:\/\//i.test(secondaryHref);
+
+              return (
+                <div className="flex flex-wrap items-center gap-4">
+                  {HOME_HERO.primaryBtnText &&
+                    (isPrimaryExternal ? (
+                      <a
+                        href={primaryHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="bg-[#971A17] hover:bg-[#7a1512] text-white font-bold px-8 py-4 rounded-full transition-colors inline-flex items-center gap-2 shadow-lg"
+                      >
+                        {HOME_HERO.primaryBtnText}
+                        <ArrowUpRight className="w-5 h-5" />
+                      </a>
+                    ) : (
+                      <Link
+                        href={primaryHref}
+                        className="bg-[#971A17] hover:bg-[#7a1512] text-white font-bold px-8 py-4 rounded-full transition-colors inline-flex items-center gap-2 shadow-lg"
+                      >
+                        {HOME_HERO.primaryBtnText}
+                        <ArrowUpRight className="w-5 h-5" />
+                      </Link>
+                    ))}
+
+                  {HOME_HERO.secondaryBtnText &&
+                    (isSecondaryExternal ? (
+                      <a
+                        href={secondaryHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/20 text-white font-bold px-8 py-4 rounded-full transition-colors"
+                      >
+                        {HOME_HERO.secondaryBtnText}
+                      </a>
+                    ) : (
+                      <Link
+                        href={secondaryHref}
+                        className="bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/20 text-white font-bold px-8 py-4 rounded-full transition-colors"
+                      >
+                        {HOME_HERO.secondaryBtnText}
+                      </Link>
+                    ))}
+                </div>
+              );
+            })()}
           </div>
         </div>
       </section>
@@ -253,4 +290,17 @@ export default async function HomePage() {
       </section>
     </div>
   );
+}
+
+function normalizeHref(url?: string, fallback = "/"): string {
+  const trimmed = (url || "").trim();
+  if (!trimmed) return fallback;
+  if (
+    trimmed.startsWith("/") ||
+    trimmed.startsWith("#") ||
+    /^https?:\/\//i.test(trimmed)
+  ) {
+    return trimmed;
+  }
+  return trimmed.includes(".") ? `https://${trimmed}` : trimmed;
 }

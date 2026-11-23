@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { LayoutGrid, ExternalLink, Database, X } from "lucide-react";
 import { ADMIN_NAV_ITEMS } from "./types";
+import Image from "next/image";
 
 interface AdminSidebarProps {
   shortName: string;
@@ -42,20 +43,25 @@ export default memo(function AdminSidebar({
           sidebarOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"
         }`}
       >
-        <div className="h-16 px-6 flex items-center justify-between border-b border-white/10 shrink-0">
-          <Link href="/admin" className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-md bg-[#BA9A58] flex items-center justify-center font-bold text-sm text-white shadow-xs">
-              D
-            </div>
-            <span className="font-bold text-lg text-white tracking-tight">
+        <div className="h-16 px-5 flex items-center justify-between gap-2 border-b border-white/10 shrink-0">
+          <Link href="/admin" className="flex items-center gap-2.5 min-w-0">
+            <Image
+              src="/images/logo.svg"
+              alt={shortName || "Logo"}
+              width={36}
+              height={36}
+              priority
+              className="w-9 h-9 object-contain shrink-0"
+            />
+            <span className="font-bold text-base text-white tracking-tight truncate">
               {shortName}{" "}
-              <span className="text-[#BA9A58] font-extrabold">UI</span>
+              <span className="text-[#BA9A58] font-extrabold">Admin</span>
             </span>
           </Link>
           <button
             type="button"
             onClick={() => setSidebarOpen(false)}
-            className="lg:hidden text-slate-400 hover:text-white cursor-pointer"
+            className="lg:hidden text-slate-300 hover:text-white cursor-pointer shrink-0"
           >
             <X className="w-5 h-5" />
           </button>
