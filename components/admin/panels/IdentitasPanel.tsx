@@ -29,7 +29,7 @@ export default memo(function IdentitasPanel({
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label className="block text-xs font-semibold text-[#212b36] mb-1.5">
-              Nama Lengkap Organisasi (Judul Hero)
+              Nama Lengkap Organisasi
             </label>
             <input
               type="text"
@@ -41,7 +41,7 @@ export default memo(function IdentitasPanel({
 
           <div>
             <label className="block text-xs font-semibold text-[#212b36] mb-1.5">
-              Nama Singkat (Logo Navbar & Judul Profil)
+              Nama Singkat
             </label>
             <input
               type="text"

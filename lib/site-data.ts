@@ -42,6 +42,10 @@ export interface ProgramKerjaItem {
 }
 
 export interface ProfilData {
+  heroTitle: string;
+  heroHighlight: string;
+  heroSubtitle: string;
+  heroImage: string;
   nama: string;
   tahunBerdiri: string;
   institusi: string;
@@ -50,6 +54,17 @@ export interface ProfilData {
   paragrafLanjutan: string[];
   visi: string;
   misi: string[];
+}
+
+export interface HomeHeroData {
+  title: string;
+  highlight: string;
+  subtitle: string;
+  backgroundImage: string;
+  primaryBtnText: string;
+  primaryBtnUrl: string;
+  secondaryBtnText: string;
+  secondaryBtnUrl: string;
 }
 
 export interface SiteData {
@@ -62,7 +77,13 @@ export interface SiteData {
     email: string;
     instagramUsername: string;
     instagramUrl: string;
+    tiktokUsername: string;
+    tiktokUrl: string;
+    operatingHours: string;
+    googleMapsEmbed: string;
+    googleMapsUrl: string;
   };
+  homeHero: HomeHeroData;
   profil: ProfilData;
   instagramPosts: {
     id: string;
@@ -78,7 +99,23 @@ export interface SiteData {
   programKerja: ProgramKerjaItem[];
 }
 
+const DEFAULT_HOME_HERO: HomeHeroData = {
+  title: "Selamat Datang di",
+  highlight: "",
+  subtitle: "",
+  backgroundImage: "/images/utama-background.jpeg",
+  primaryBtnText: "Daftar Sekarang",
+  primaryBtnUrl: "/ppdb",
+  secondaryBtnText: "Tentang Kami",
+  secondaryBtnUrl: "/profil",
+};
+
 const DEFAULT_PROFIL: ProfilData = {
+  heroTitle: "Tentang",
+  heroHighlight: "Kesantika",
+  heroSubtitle:
+    "Wadah pengembangan potensi akademik, kepemimpinan, dan kontribusi sosial mahasiswa Universitas Negeri Semarang.",
+  heroImage: "/images/utama-background.jpeg",
   nama: "Kesantika UNNES",
   tahunBerdiri: "2018",
   institusi: "Universitas Negeri Semarang",
@@ -466,6 +503,15 @@ const DEFAULT_FUNGSIONARIS: FungsionarisData = {
   ],
 };
 
+const DEFAULT_CONTACT_EXTRAS = {
+  tiktokUsername: "kesantika_unnes",
+  tiktokUrl: "https://www.tiktok.com/@kesantika_unnes",
+  operatingHours: "Senin – Jumat, 08.00 – 16.00 WIB",
+  googleMapsEmbed:
+    "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3959.636647338275!2d110.3901570758775!3d-7.051913669104894!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e708b3a1e3a1529%3A0x4027a76e352e4a0!2sUniversitas%20Negeri%20Semarang%20(UNNES)!5e0!3m2!1sid!2sid!4v1700000000000!5m2!1sid!2sid",
+  googleMapsUrl: "https://maps.google.com/?q=Universitas+Negeri+Semarang",
+};
+
 function getSupabaseAdmin() {
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!;
   const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY!;
@@ -490,8 +536,18 @@ export async function getSiteData(): Promise<SiteData> {
   const raw = data.content || {};
 
   return {
-    schoolInfo: raw.schoolInfo,
-    profil: raw.profil || DEFAULT_PROFIL,
+    schoolInfo: {
+      ...DEFAULT_CONTACT_EXTRAS,
+      ...(raw.schoolInfo || {}),
+    },
+    homeHero: {
+      ...DEFAULT_HOME_HERO,
+      ...(raw.homeHero || {}),
+    },
+    profil: {
+      ...DEFAULT_PROFIL,
+      ...(raw.profil || {}),
+    },
     instagramPosts: raw.instagramPosts || [],
     fungsionaris: raw.fungsionaris || DEFAULT_FUNGSIONARIS,
     programKerja: raw.programKerja || (PROGRAM_KERJA as ProgramKerjaItem[]),

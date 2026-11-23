@@ -19,7 +19,6 @@ type Props = {
   }>;
 };
 
-// Mencari program berdasarkan slug dari database Admin (Supabase)
 async function getProgram(slug: string) {
   const siteData = await getSiteData();
   return siteData.programKerja.find((program) => program.slug === slug);
@@ -202,33 +201,6 @@ export default async function DetailProgramPage({ params }: Props) {
 
       {/* NAVIGASI ANTAR PROGRAM */}
       <ProgramNavigation currentSlug={slug} />
-
-      {/* CTA */}
-      <section className="px-4 pb-20 sm:px-6 lg:px-8">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 rounded-[2rem] bg-[#F4F6F8] p-8 sm:p-12 md:flex-row">
-          <div>
-            <span className="text-xs font-extrabold uppercase tracking-widest text-[#971A17]">
-              Kesantika
-            </span>
-
-            <h2 className="mt-3 text-2xl font-black sm:text-3xl">
-              Temukan program lainnya.
-            </h2>
-
-            <p className="mt-2 text-sm text-slate-600">
-              Jelajahi berbagai kegiatan dan kontribusi Kesantika.
-            </p>
-          </div>
-
-          <Link
-            href="/progja"
-            className="inline-flex shrink-0 items-center gap-2 rounded-full bg-[#101820] px-7 py-4 font-bold text-white transition-colors hover:bg-slate-800"
-          >
-            Semua Program
-            <ArrowUpRight className="h-5 w-5" />
-          </Link>
-        </div>
-      </section>
     </main>
   );
 }

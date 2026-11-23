@@ -29,16 +29,8 @@ export default async function ProgramKerjaPage() {
         <div className="pointer-events-none absolute -bottom-32 left-1/4 h-72 w-72 rounded-full bg-[#00AED6]/20 blur-[100px]" />
 
         <div className="relative z-10 mx-auto max-w-7xl">
-          <div className="mb-8 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-2 backdrop-blur-md">
-            <Sparkles className="h-4 w-4 text-[#BB9E5F]" />
-            <span className="text-xs font-bold uppercase tracking-widest">
-              Karya & Kolaborasi
-            </span>
-          </div>
-
           <h1 className="mb-6 max-w-4xl text-4xl font-black leading-tight tracking-tight sm:text-6xl lg:text-7xl">
-            Satu gerakan,{" "}
-            <span className="text-[#BB9E5F]">banyak dampak.</span>
+            Satu gerakan, <span className="text-[#BB9E5F]">banyak dampak.</span>
           </h1>
 
           <p className="mb-10 max-w-2xl text-lg leading-relaxed text-slate-300 sm:text-xl">
@@ -54,13 +46,6 @@ export default async function ProgramKerjaPage() {
               Jelajahi Program
               <ArrowRight className="h-5 w-5" />
             </Link>
-
-            <div className="flex items-center gap-3 rounded-full border border-white/15 bg-white/5 px-5 py-3">
-              <ClipboardList className="h-5 w-5 text-[#BB9E5F]" />
-              <span className="text-sm font-semibold">
-                {PROGRAM_KERJA.length} Program Kerja
-              </span>
-            </div>
           </div>
         </div>
       </section>
@@ -159,34 +144,6 @@ export default async function ProgramKerjaPage() {
               </article>
             ))}
           </div>
-        </div>
-      </section>
-
-      {/* CTA */}
-      <section className="px-4 pb-20 sm:px-6 lg:px-8 lg:pb-24">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-8 rounded-[2.5rem] bg-[#971A17] p-8 text-white sm:p-12 lg:flex-row lg:p-14">
-          <div className="max-w-2xl">
-            <span className="text-xs font-extrabold uppercase tracking-widest text-white/75">
-              Tumbuh Bersama
-            </span>
-
-            <h2 className="mt-4 text-3xl font-black tracking-tight sm:text-4xl">
-              Setiap program punya cerita.
-            </h2>
-
-            <p className="mt-4 leading-relaxed text-white/90">
-              Nantikan dokumentasi dan informasi lengkap dari berbagai kegiatan
-              Kesantika.
-            </p>
-          </div>
-
-          <Link
-            href="/kontak"
-            className="inline-flex shrink-0 items-center gap-2 rounded-full bg-[#101820] px-8 py-4 font-bold text-white transition-colors hover:bg-slate-800"
-          >
-            Hubungi Kami
-            <ArrowUpRight className="h-5 w-5" />
-          </Link>
         </div>
       </section>
     </main>

@@ -1,11 +1,166 @@
 "use client";
 
-import { memo } from "react";
+import { memo, useRef, useState } from "react";
 import Link from "next/link";
-import { Users, ExternalLink, Plus, Trash2 } from "lucide-react";
+import {
+  Users,
+  ExternalLink,
+  Plus,
+  Trash2,
+  Upload,
+  Loader2,
+  ImageIcon,
+  X,
+} from "lucide-react";
 import { SiteData, Person } from "@/lib/site-data";
 import { smInputClass } from "../types";
-import { showActionToast, confirmDelete } from "../swal";
+import { showActionToast, showErrorAlert, confirmDelete } from "../swal";
+import { useAdmin } from "../AdminContext";
+
+const MAX_FILE_SIZE = 500 * 1024; // 500 KB
+
+interface PhotoUploadFieldProps {
+  value: string;
+  folder: string;
+  csrfToken: string;
+  onChange: (newUrl: string) => void;
+}
+
+function PhotoUploadField({
+  value,
+  folder,
+  csrfToken,
+  onChange,
+}: PhotoUploadFieldProps) {
+  const inputRef = useRef<HTMLInputElement>(null);
+  const [uploading, setUploading] = useState(false);
+
+  async function handleFileChange(e: React.ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0];
+    // Reset value input agar file yang sama tetap bisa dipilih ulang jika perlu
+    e.target.value = "";
+    if (!file) return;
+
+    // 1. Validasi ekstensi .jpg di sisi klien
+    if (
+      !file.name.toLowerCase().endsWith(".jpg") ||
+      file.type !== "image/jpeg"
+    ) {
+      await showErrorAlert(
+        "Format File Tidak Valid",
+        "Hanya file gambar berekstensi .jpg yang diperbolehkan.",
+      );
+      return;
+    }
+
+    // 2. Validasi ukuran maksimal 500 KB
+    if (file.size > MAX_FILE_SIZE) {
+      const sizeKb = Math.round(file.size / 1024);
+      await showErrorAlert(
+        "Ukuran File Terlalu Besar",
+        `Ukuran file Anda ${sizeKb} KB. Batas maksimal yang diperbolehkan adalah 500 KB.`,
+      );
+      return;
+    }
+
+    setUploading(true);
+    try {
+      const formData = new FormData();
+      formData.append("file", file);
+      formData.append("folder", folder);
+
+      const res = await fetch("/api/upload", {
+        method: "POST",
+        headers: {
+          "X-CSRF-Token": csrfToken,
+        },
+        credentials: "same-origin",
+        body: formData,
+      });
+
+      const result = await res.json();
+
+      if (!res.ok || !result.url) {
+        await showErrorAlert(
+          "Gagal Mengunggah Foto",
+          result.error || "Terjadi kesalahan saat mengunggah foto.",
+        );
+        return;
+      }
+
+      onChange(result.url);
+      showActionToast("Foto berhasil diunggah! Jangan lupa klik Simpan.");
+    } catch {
+      await showErrorAlert(
+        "Koneksi Gagal",
+        "Tidak dapat terhubung ke server saat mengunggah foto.",
+      );
+    } finally {
+      setUploading(false);
+    }
+  }
+
+  return (
+    <div className="flex items-center gap-2.5 pt-1">
+      {/* Preview Thumbnail */}
+      <div className="w-10 h-10 rounded-md bg-slate-100 border border-[#dfe3e8] overflow-hidden flex items-center justify-center shrink-0">
+        {value ? (
+          <img
+            src={value}
+            alt="Preview"
+            className="w-full h-full object-cover"
+          />
+        ) : (
+          <ImageIcon className="w-4 h-4 text-slate-400" />
+        )}
+      </div>
+
+      {/* Input File Tersembunyi */}
+      <input
+        ref={inputRef}
+        type="file"
+        accept=".jpg,image/jpeg"
+        onChange={handleFileChange}
+        className="hidden"
+      />
+
+      {/* Tombol Upload & Info */}
+      <div className="flex-1 min-w-0 flex items-center gap-1.5">
+        <button
+          type="button"
+          disabled={uploading}
+          onClick={() => inputRef.current?.click()}
+          className="flex-1 bg-white hover:bg-slate-50 border border-[#dfe3e8] hover:border-[#BA9A58] disabled:opacity-50 text-[#212b36] text-[11px] font-semibold px-2.5 py-1.5 rounded-md inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer truncate"
+        >
+          {uploading ? (
+            <>
+              <Loader2 className="w-3.5 h-3.5 text-[#BA9A58] animate-spin shrink-0" />
+              <span>Mengunggah...</span>
+            </>
+          ) : (
+            <>
+              <Upload className="w-3.5 h-3.5 text-[#BA9A58] shrink-0" />
+              <span className="truncate">
+                {value ? "Ganti Foto (.jpg)" : "Upload Foto (.jpg, max 500KB)"}
+              </span>
+            </>
+          )}
+        </button>
+
+        {value && !uploading && (
+          <button
+            type="button"
+            title="Hapus foto"
+            onClick={() => onChange("")}
+            className="p-1.5 rounded-md border border-[#dfe3e8] bg-white text-slate-400 hover:text-red-600 hover:border-red-200 transition-colors cursor-pointer shrink-0"
+          >
+            <X className="w-3.5 h-3.5" />
+          </button>
+        )}
+      </div>
+    </div>
+  );
+}
 
 interface FungsionarisPanelProps {
   fungsionaris: SiteData["fungsionaris"];
@@ -20,6 +175,8 @@ export default memo(function FungsionarisPanel({
   setActiveDeptIndex,
   onChange,
 }: FungsionarisPanelProps) {
+  const { csrfToken } = useAdmin();
+
   function updatePersonList(
     group: "bph" | "sekretaris" | "bendahara",
     index: number,
@@ -166,7 +323,7 @@ export default memo(function FungsionarisPanel({
             <button
               type="button"
               onClick={() => addPersonToList("bph", "Pengurus Inti")}
-              className="text-xs font-semibold bg-[#BA9A58] hover:bg-[#503acc] text-white px-3 py-1.5 rounded-md inline-flex items-center gap-1 transition-colors cursor-pointer"
+              className="text-xs font-semibold bg-[#BA9A58] hover:bg-[#9e8042] text-white px-3 py-1.5 rounded-md inline-flex items-center gap-1 transition-colors cursor-pointer"
             >
               <Plus className="w-3.5 h-3.5" /> Tambah BPH
             </button>
@@ -209,26 +366,21 @@ export default memo(function FungsionarisPanel({
                     className={smInputClass}
                   />
                 </div>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                  <input
-                    type="text"
-                    placeholder="Jabatan"
-                    value={person.jabatan}
-                    onChange={(e) =>
-                      updatePersonList("bph", idx, "jabatan", e.target.value)
-                    }
-                    className={smInputClass}
-                  />
-                  <input
-                    type="text"
-                    placeholder="Path Foto (/images/PH/...)"
-                    value={person.foto || ""}
-                    onChange={(e) =>
-                      updatePersonList("bph", idx, "foto", e.target.value)
-                    }
-                    className={smInputClass}
-                  />
-                </div>
+                <input
+                  type="text"
+                  placeholder="Jabatan"
+                  value={person.jabatan}
+                  onChange={(e) =>
+                    updatePersonList("bph", idx, "jabatan", e.target.value)
+                  }
+                  className={smInputClass}
+                />
+                <PhotoUploadField
+                  value={person.foto || ""}
+                  folder="ph"
+                  csrfToken={csrfToken}
+                  onChange={(url) => updatePersonList("bph", idx, "foto", url)}
+                />
               </div>
             ))}
           </div>
@@ -236,6 +388,7 @@ export default memo(function FungsionarisPanel({
 
         {/* B. SEKRETARIS & BENDAHARA */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-6 border-t border-[#dfe3e8]">
+          {/* Sekretaris */}
           <div className="space-y-3">
             <div className="flex items-center justify-between">
               <h3 className="text-xs font-bold uppercase tracking-wider text-[#637381]">
@@ -244,7 +397,7 @@ export default memo(function FungsionarisPanel({
               <button
                 type="button"
                 onClick={() => addPersonToList("sekretaris", "Sekretaris")}
-                className="text-xs font-semibold bg-[#BA9A58] hover:bg-[#503acc] text-white px-2.5 py-1 rounded-md inline-flex items-center gap-1 cursor-pointer"
+                className="text-xs font-semibold bg-[#BA9A58] hover:bg-[#9e8042] text-white px-2.5 py-1 rounded-md inline-flex items-center gap-1 cursor-pointer"
               >
                 <Plus className="w-3 h-3" /> Tambah
               </button>
@@ -283,36 +436,6 @@ export default memo(function FungsionarisPanel({
                   />
                   <input
                     type="text"
-                    value={sec.jabatan}
-                    placeholder="Jabatan"
-                    onChange={(e) =>
-                      updatePersonList(
-                        "sekretaris",
-                        idx,
-                        "jabatan",
-                        e.target.value,
-                      )
-                    }
-                    className={smInputClass}
-                  />
-                </div>
-                <div className="grid grid-cols-3 gap-2">
-                  <input
-                    type="text"
-                    value={sec.foto || ""}
-                    placeholder="Path Foto (/images/...)"
-                    onChange={(e) =>
-                      updatePersonList(
-                        "sekretaris",
-                        idx,
-                        "foto",
-                        e.target.value,
-                      )
-                    }
-                    className={`col-span-2 ${smInputClass}`}
-                  />
-                  <input
-                    type="text"
                     value={sec.inisial}
                     placeholder="Inisial"
                     onChange={(e) =>
@@ -326,10 +449,33 @@ export default memo(function FungsionarisPanel({
                     className={smInputClass}
                   />
                 </div>
+                <input
+                  type="text"
+                  value={sec.jabatan}
+                  placeholder="Jabatan"
+                  onChange={(e) =>
+                    updatePersonList(
+                      "sekretaris",
+                      idx,
+                      "jabatan",
+                      e.target.value,
+                    )
+                  }
+                  className={smInputClass}
+                />
+                <PhotoUploadField
+                  value={sec.foto || ""}
+                  folder="sekretaris"
+                  csrfToken={csrfToken}
+                  onChange={(url) =>
+                    updatePersonList("sekretaris", idx, "foto", url)
+                  }
+                />
               </div>
             ))}
           </div>
 
+          {/* Bendahara */}
           <div className="space-y-3">
             <div className="flex items-center justify-between">
               <h3 className="text-xs font-bold uppercase tracking-wider text-[#637381]">
@@ -338,7 +484,7 @@ export default memo(function FungsionarisPanel({
               <button
                 type="button"
                 onClick={() => addPersonToList("bendahara", "Bendahara")}
-                className="text-xs font-semibold bg-[#BA9A58] hover:bg-[#503acc] text-white px-2.5 py-1 rounded-md inline-flex items-center gap-1 cursor-pointer"
+                className="text-xs font-semibold bg-[#BA9A58] hover:bg-[#9e8042] text-white px-2.5 py-1 rounded-md inline-flex items-center gap-1 cursor-pointer"
               >
                 <Plus className="w-3 h-3" /> Tambah
               </button>
@@ -372,31 +518,6 @@ export default memo(function FungsionarisPanel({
                   />
                   <input
                     type="text"
-                    value={ben.jabatan}
-                    placeholder="Jabatan"
-                    onChange={(e) =>
-                      updatePersonList(
-                        "bendahara",
-                        idx,
-                        "jabatan",
-                        e.target.value,
-                      )
-                    }
-                    className={smInputClass}
-                  />
-                </div>
-                <div className="grid grid-cols-3 gap-2">
-                  <input
-                    type="text"
-                    value={ben.foto || ""}
-                    placeholder="Path Foto (/images/...)"
-                    onChange={(e) =>
-                      updatePersonList("bendahara", idx, "foto", e.target.value)
-                    }
-                    className={`col-span-2 ${smInputClass}`}
-                  />
-                  <input
-                    type="text"
                     value={ben.inisial}
                     placeholder="Inisial"
                     onChange={(e) =>
@@ -410,6 +531,28 @@ export default memo(function FungsionarisPanel({
                     className={smInputClass}
                   />
                 </div>
+                <input
+                  type="text"
+                  value={ben.jabatan}
+                  placeholder="Jabatan"
+                  onChange={(e) =>
+                    updatePersonList(
+                      "bendahara",
+                      idx,
+                      "jabatan",
+                      e.target.value,
+                    )
+                  }
+                  className={smInputClass}
+                />
+                <PhotoUploadField
+                  value={ben.foto || ""}
+                  folder="bendahara"
+                  csrfToken={csrfToken}
+                  onChange={(url) =>
+                    updatePersonList("bendahara", idx, "foto", url)
+                  }
+                />
               </div>
             ))}
           </div>
@@ -473,6 +616,7 @@ export default memo(function FungsionarisPanel({
                 </div>
               </div>
 
+              {/* Kadep & Wakadep */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {(["kadep", "wakadep"] as const).map((roleKey) => {
                   const leader = currentDept[roleKey];
@@ -516,25 +660,25 @@ export default memo(function FungsionarisPanel({
                           className={smInputClass}
                         />
                       </div>
-                      <input
-                        type="text"
+                      <PhotoUploadField
                         value={leader.foto || ""}
-                        placeholder="Path Foto (/images/...)"
-                        onChange={(e) =>
+                        folder={currentDept.nama}
+                        csrfToken={csrfToken}
+                        onChange={(url) =>
                           updateDeptLeader(
                             activeDeptIndex,
                             roleKey,
                             "foto",
-                            e.target.value,
+                            url,
                           )
                         }
-                        className={smInputClass}
                       />
                     </div>
                   );
                 })}
               </div>
 
+              {/* Daftar Staff */}
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-bold text-[#212b36]">
@@ -544,7 +688,7 @@ export default memo(function FungsionarisPanel({
                   <button
                     type="button"
                     onClick={() => addDeptStaff(activeDeptIndex)}
-                    className="bg-[#BA9A58] hover:bg-[#503acc] text-white text-xs font-semibold px-3 py-1.5 rounded-md inline-flex items-center gap-1 cursor-pointer"
+                    className="bg-[#BA9A58] hover:bg-[#9e8042] text-white text-xs font-semibold px-3 py-1.5 rounded-md inline-flex items-center gap-1 cursor-pointer"
                   >
                     <Plus className="w-3.5 h-3.5" /> Tambah Staff
                   </button>
@@ -598,36 +742,28 @@ export default memo(function FungsionarisPanel({
                           className={smInputClass}
                         />
                       </div>
-                      <div className="grid grid-cols-2 gap-2">
-                        <input
-                          type="text"
-                          value={staf.jabatan}
-                          placeholder="Jabatan"
-                          onChange={(e) =>
-                            updateDeptStaff(
-                              activeDeptIndex,
-                              sIdx,
-                              "jabatan",
-                              e.target.value,
-                            )
-                          }
-                          className={smInputClass}
-                        />
-                        <input
-                          type="text"
-                          value={staf.foto || ""}
-                          placeholder="Path Foto (/images/...)"
-                          onChange={(e) =>
-                            updateDeptStaff(
-                              activeDeptIndex,
-                              sIdx,
-                              "foto",
-                              e.target.value,
-                            )
-                          }
-                          className={smInputClass}
-                        />
-                      </div>
+                      <input
+                        type="text"
+                        value={staf.jabatan}
+                        placeholder="Jabatan"
+                        onChange={(e) =>
+                          updateDeptStaff(
+                            activeDeptIndex,
+                            sIdx,
+                            "jabatan",
+                            e.target.value,
+                          )
+                        }
+                        className={smInputClass}
+                      />
+                      <PhotoUploadField
+                        value={staf.foto || ""}
+                        folder={currentDept.nama}
+                        csrfToken={csrfToken}
+                        onChange={(url) =>
+                          updateDeptStaff(activeDeptIndex, sIdx, "foto", url)
+                        }
+                      />
                     </div>
                   ))}
                 </div>

@@ -9,6 +9,7 @@ import {
   ClipboardList,
 } from "lucide-react";
 import { getSiteData, Person } from "@/lib/site-data";
+import { SCHOOL_INFO } from "@/lib/constants";
 
 export const metadata: Metadata = {
   title: "Fungsionaris",
@@ -86,36 +87,14 @@ export default async function FungsionarisPage() {
         <div className="pointer-events-none absolute -bottom-32 left-1/4 h-72 w-72 rounded-full bg-[#00AED6]/20 blur-[100px]" />
 
         <div className="relative z-10 mx-auto max-w-7xl">
-          <div className="mb-8 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-2">
-            <Users className="h-4 w-4 text-[#BB9E5F]" />
-            <span className="text-xs font-bold uppercase tracking-widest">
-              Keluarga Kesantika
-            </span>
-          </div>
-
           <h1 className="mb-6 max-w-4xl text-4xl font-black leading-tight tracking-tight sm:text-6xl lg:text-7xl">
             Fungsionaris dalam organisasi{" "}
-            <span className="text-[#BB9E5F]">Kesantika UNNES.</span>
+            <span className="text-[#BB9E5F]">{SCHOOL_INFO.shortName}</span>
           </h1>
 
           <p className="max-w-2xl text-lg leading-relaxed text-slate-300 sm:text-xl">
             Kenalan sama Badan Pengurus Harian dan seluruh fungsionaris.
           </p>
-
-          <div className="mt-10 flex flex-wrap gap-3">
-            <a
-              href="#bph"
-              className="inline-flex items-center gap-2 rounded-full bg-[#971A17] px-6 py-3.5 font-bold text-white transition-colors hover:bg-[#7d1512]"
-            >
-              Pengurus Inti <ArrowUpRight className="h-4 w-4" />
-            </a>
-            <a
-              href="#divisi"
-              className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-6 py-3.5 font-bold text-white transition-colors hover:bg-white/10"
-            >
-              Jelajahi Divisi <ArrowUpRight className="h-4 w-4" />
-            </a>
-          </div>
         </div>
       </section>
 
@@ -145,10 +124,6 @@ export default async function FungsionarisPage() {
                 key={`${person.jabatan}-${idx}`}
                 className="rounded-[2rem] border border-slate-200 bg-[#F4F6F8] p-5 sm:p-8"
               >
-                <div className="mb-5 flex items-center gap-2 text-xs font-extrabold uppercase tracking-widest text-[#971A17]">
-                  <Crown className="h-4 w-4" />
-                  Pimpinan Organisasi
-                </div>
                 <PersonCard
                   person={person}
                   warna={person.warna || "bg-[#971A17]"}
@@ -219,7 +194,7 @@ export default async function FungsionarisPage() {
         <div className="mx-auto max-w-7xl">
           <div className="mb-14">
             <span className="rounded-full bg-[#971A17]/10 px-4 py-1.5 text-xs font-extrabold uppercase tracking-widest text-[#971A17]">
-              Enam Departemen
+              Jenis Departemen
             </span>
             <h2 className="mt-4 text-3xl font-black tracking-tight sm:text-5xl">
               Bergerak dalam satu keluarga.
@@ -250,7 +225,9 @@ export default async function FungsionarisPage() {
                       <p className="text-xs font-extrabold uppercase tracking-widest text-[#971A17]">
                         Departemen 0{index + 1}
                       </p>
-                      <h3 className="mt-1 text-2xl font-black">{divisi.nama}</h3>
+                      <h3 className="mt-1 text-2xl font-black">
+                        {divisi.nama}
+                      </h3>
                     </div>
                   </div>
                   <p className="max-w-xl text-sm leading-relaxed text-slate-600">
@@ -299,32 +276,6 @@ export default async function FungsionarisPage() {
               </section>
             ))}
           </div>
-        </div>
-      </section>
-
-      {/* CTA */}
-      <section className="px-4 py-20 sm:px-6 lg:px-8">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-8 rounded-[2.5rem] bg-[#971A17] p-8 text-white sm:p-12 lg:flex-row lg:p-14">
-          <div className="max-w-2xl">
-            <p className="text-xs font-extrabold uppercase tracking-widest text-white/75">
-              Kesantika UNNES
-            </p>
-            <h2 className="mt-4 text-3xl font-black tracking-tight sm:text-4xl">
-              Satu Keluarga Untuk Pekalongan Jaya.
-            </h2>
-            <p className="mt-4 leading-relaxed text-white/90">
-              Setiap fungsionaris memiliki peran penting dalam perjalanan
-              Kesantika.
-            </p>
-          </div>
-
-          <a
-            href="/kontak"
-            className="inline-flex shrink-0 items-center gap-2 rounded-full bg-[#101820] px-8 py-4 font-bold text-white transition-colors hover:bg-slate-800"
-          >
-            Hubungi Kami
-            <ArrowUpRight className="h-5 w-5" />
-          </a>
         </div>
       </section>
     </main>
