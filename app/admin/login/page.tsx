@@ -14,6 +14,7 @@ import {
   CheckCircle2,
   KeyRound,
 } from "lucide-react";
+import { SCHOOL_INFO } from "@/lib/constants";
 
 export default function AdminLoginPage() {
   const router = useRouter();
@@ -141,8 +142,7 @@ export default function AdminLoginPage() {
         </div>
 
         <p className="text-xs sm:text-sm text-slate-400 leading-relaxed mb-6">
-          Silakan masuk untuk mengelola konten website. Setiap sesi dilindungi
-          dengan token CSRF kriptografis yang unik.
+          Silakan masuk untuk mengelola konten website.
         </p>
 
         {/* Notifikasi Error / Sukses AJAX */}
@@ -209,11 +209,11 @@ export default function AdminLoginPage() {
             {submitting ? (
               <>
                 <RefreshCw className="w-4 h-4 animate-spin" />
-                Memverifikasi Sesi & CSRF...
+                Memverifikasi Sesi...
               </>
             ) : (
               <>
-                Masuk ke cPanel Admin
+                Masuk
                 <ArrowRight className="w-4 h-4" />
               </>
             )}
@@ -222,7 +222,9 @@ export default function AdminLoginPage() {
       </div>
 
       <div className="relative z-10 text-center text-xs text-slate-500 pb-2">
-        Protected by Per-Session HMAC-SHA256 CSRF Token
+        <p>
+          © {new Date().getFullYear()} {SCHOOL_INFO.name}. Hak Cipta Dilindungi.
+        </p>
       </div>
     </div>
   );

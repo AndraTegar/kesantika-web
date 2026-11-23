@@ -1,11 +1,186 @@
 "use client";
 
-import { memo } from "react";
+import { memo, useRef, useState } from "react";
 import Link from "next/link";
-import { ClipboardList, Plus, ExternalLink, Trash2 } from "lucide-react";
+import {
+  ClipboardList,
+  Plus,
+  ExternalLink,
+  Trash2,
+  Upload,
+  Loader2,
+  ImageIcon,
+  X,
+} from "lucide-react";
 import { ProgramKerjaItem } from "@/lib/site-data";
 import { smInputClass } from "../types";
-import { showActionToast, confirmDelete } from "../swal";
+import { showActionToast, showErrorAlert, confirmDelete } from "../swal";
+import { useAdmin } from "../AdminContext";
+
+const MAX_FILE_SIZE = 500 * 1024; // 500 KB
+
+interface PhotoUploadFieldProps {
+  value: string;
+  folder: string;
+  csrfToken: string;
+  onChange: (newUrl: string) => void;
+}
+
+function PhotoUploadField({
+  value,
+  folder,
+  csrfToken,
+  onChange,
+}: PhotoUploadFieldProps) {
+  const inputRef = useRef<HTMLInputElement>(null);
+  const [uploading, setUploading] = useState(false);
+
+  async function handleFileChange(e: React.ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0];
+    e.target.value = "";
+    if (!file) return;
+
+    // 1. Validasi ekstensi .jpg & MIME
+    if (
+      !file.name.toLowerCase().endsWith(".jpg") ||
+      file.type !== "image/jpeg"
+    ) {
+      await showErrorAlert(
+        "Format File Tidak Valid",
+        "Hanya file gambar berekstensi .jpg yang diperbolehkan.",
+      );
+      return;
+    }
+
+    // 2. Validasi ukuran maksimal 500 KB
+    if (file.size > MAX_FILE_SIZE) {
+      const sizeKb = Math.round(file.size / 1024);
+      await showErrorAlert(
+        "Ukuran File Terlalu Besar",
+        `Ukuran file Anda ${sizeKb} KB. Batas maksimal yang diperbolehkan adalah 500 KB.`,
+      );
+      return;
+    }
+
+    setUploading(true);
+    try {
+      const formData = new FormData();
+      formData.append("file", file);
+      formData.append("folder", folder);
+
+      const res = await fetch("/api/upload", {
+        method: "POST",
+        headers: {
+          "X-CSRF-Token": csrfToken,
+        },
+        credentials: "same-origin",
+        body: formData,
+      });
+
+      const rawText = await res.text();
+      let result: { url?: string; error?: string } = {};
+
+      try {
+        result = JSON.parse(rawText);
+      } catch {
+        console.error("Respons server bukan JSON:", res.status, rawText);
+        await showErrorAlert(
+          `Error Server (${res.status})`,
+          res.status === 404
+            ? "Endpoint /api/upload tidak ditemukan. Cek file app/api/upload/route.ts."
+            : "Server mengembalikan error HTML. Periksa terminal Next.js untuk detailnya.",
+        );
+        return;
+      }
+
+      if (!res.ok || !result.url) {
+        await showErrorAlert(
+          "Gagal Mengunggah Foto",
+          result.error || `Gagal mengunggah dengan status ${res.status}.`,
+        );
+        return;
+      }
+
+      onChange(result.url);
+      showActionToast(
+        "Foto dokumentasi berhasil diunggah! Jangan lupa simpan.",
+      );
+    } catch (err) {
+      console.error("Upload error:", err);
+      await showErrorAlert(
+        "Koneksi Gagal",
+        err instanceof Error
+          ? err.message
+          : "Tidak dapat terhubung ke server saat mengunggah foto.",
+      );
+    } finally {
+      setUploading(false);
+    }
+  }
+
+  return (
+    <div className="flex items-center gap-3">
+      {/* Thumbnail Preview */}
+      <div className="w-16 h-11 rounded-md bg-slate-100 border border-[#dfe3e8] overflow-hidden flex items-center justify-center shrink-0">
+        {value ? (
+          <img
+            src={value}
+            alt="Preview Dokumentasi"
+            className="w-full h-full object-cover"
+          />
+        ) : (
+          <ImageIcon className="w-4 h-4 text-slate-400" />
+        )}
+      </div>
+
+      {/* Input File Tersembunyi */}
+      <input
+        ref={inputRef}
+        type="file"
+        accept=".jpg,image/jpeg"
+        onChange={handleFileChange}
+        className="hidden"
+      />
+
+      {/* Tombol Upload & Hapus */}
+      <div className="flex-1 min-w-0 flex items-center gap-2">
+        <button
+          type="button"
+          disabled={uploading}
+          onClick={() => inputRef.current?.click()}
+          className="bg-white hover:bg-slate-50 border border-[#dfe3e8] hover:border-[#BA9A58] disabled:opacity-50 text-[#212b36] text-xs font-semibold px-3 py-2 rounded-md inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer truncate"
+        >
+          {uploading ? (
+            <>
+              <Loader2 className="w-3.5 h-3.5 text-[#BA9A58] animate-spin shrink-0" />
+              <span>Mengunggah...</span>
+            </>
+          ) : (
+            <>
+              <Upload className="w-3.5 h-3.5 text-[#BA9A58] shrink-0" />
+              <span className="truncate">
+                {value
+                  ? "Ganti Foto Dokumentasi (.jpg)"
+                  : "Upload Foto Dokumentasi (.jpg, maks 500 KB)"}
+              </span>
+            </>
+          )}
+        </button>
+
+        {value && !uploading && (
+          <button
+            type="button"
+            title="Hapus foto dokumentasi"
+            onClick={() => onChange("")}
+            className="p-2 rounded-md border border-[#dfe3e8] bg-white text-slate-400 hover:text-red-600 hover:border-red-200 transition-colors cursor-pointer shrink-0"
+          >
+            <X className="w-3.5 h-3.5" />
+          </button>
+        )}
+      </div>
+    </div>
+  );
+}
 
 interface ProgjaPanelProps {
   programKerja: ProgramKerjaItem[];
@@ -18,6 +193,8 @@ export default memo(function ProgjaPanel({
   onChange,
   onFocusModule,
 }: ProgjaPanelProps) {
+  const { csrfToken } = useAdmin();
+
   function updateProgja(
     index: number,
     field: keyof ProgramKerjaItem,
@@ -70,7 +247,7 @@ export default memo(function ProgjaPanel({
         <button
           type="button"
           onClick={addProgja}
-          className="bg-[#BA9A58] hover:bg-[#503acc] text-white text-xs font-semibold px-3.5 py-2 rounded-md inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+          className="bg-[#BA9A58] hover:bg-[#9e8042] text-white text-xs font-semibold px-3.5 py-2 rounded-md inline-flex items-center gap-1.5 transition-colors cursor-pointer"
         >
           <Plus className="w-3.5 h-3.5" />
           Tambah Program
@@ -109,7 +286,7 @@ export default memo(function ProgjaPanel({
             <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
               <div>
                 <label className="block text-[11px] font-semibold text-[#637381] mb-1">
-                  Nomor (01, 02...)
+                  Nomor
                 </label>
                 <input
                   type="text"
@@ -144,7 +321,7 @@ export default memo(function ProgjaPanel({
               </div>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div>
                 <label className="block text-[11px] font-semibold text-[#637381] mb-1">
                   Kategori
@@ -182,19 +359,18 @@ export default memo(function ProgjaPanel({
                   className={smInputClass}
                 />
               </div>
+            </div>
 
-              <div>
-                <label className="block text-[11px] font-semibold text-[#637381] mb-1">
-                  Path Foto Dokumentasi
-                </label>
-                <input
-                  type="text"
-                  placeholder="/images/progja/..."
-                  value={prog.foto || ""}
-                  onChange={(e) => updateProgja(idx, "foto", e.target.value)}
-                  className={smInputClass}
-                />
-              </div>
+            <div>
+              <label className="block text-[11px] font-semibold text-[#637381] mb-1.5">
+                Foto Dokumentasi Program Kerja
+              </label>
+              <PhotoUploadField
+                value={prog.foto || ""}
+                folder="progja"
+                csrfToken={csrfToken}
+                onChange={(url) => updateProgja(idx, "foto", url)}
+              />
             </div>
 
             <div>

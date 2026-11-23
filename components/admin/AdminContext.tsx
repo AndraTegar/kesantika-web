@@ -19,6 +19,7 @@ import {
   updateSiteData,
   SiteData,
   ProfilData,
+  HomeHeroData,
 } from "@/lib/site-data";
 
 interface SaveStatus {
@@ -47,6 +48,7 @@ interface AdminContextType {
   updateInstagramPosts: (instagramPosts: SiteData["instagramPosts"]) => void;
   handleSave: (e?: React.FormEvent) => Promise<void>;
   performLogout: (isIdleTimeout?: boolean) => Promise<void>;
+  updateHomeHero: (homeHero: HomeHeroData) => void;
 }
 
 const AdminContext = createContext<AdminContextType | null>(null);
@@ -87,9 +89,7 @@ export function AdminProvider({ children }: { children: ReactNode }) {
           headers: { "X-CSRF-Token": csrfToken },
           credentials: "same-origin",
         });
-      } catch {
-        // Abaikan error jaringan saat logout
-      }
+      } catch {}
 
       router.replace(isIdleTimeout ? "/admin/login?timeout=1" : "/admin/login");
     },
@@ -183,6 +183,11 @@ export function AdminProvider({ children }: { children: ReactNode }) {
     [],
   );
 
+  const updateHomeHero = useCallback((homeHero: HomeHeroData) => {
+    setIsDirty(true);
+    setData((prev) => (prev ? { ...prev, homeHero } : prev));
+  }, []);
+
   const updateProfil = useCallback((profil: ProfilData) => {
     setIsDirty(true);
     setData((prev) => (prev ? { ...prev, profil } : prev));
@@ -212,7 +217,6 @@ export function AdminProvider({ children }: { children: ReactNode }) {
     [],
   );
 
-  // Ganti fungsi handleSave menjadi:
   const handleSave = useCallback(
     async (e?: React.FormEvent) => {
       if (e) e.preventDefault();
@@ -271,6 +275,7 @@ export function AdminProvider({ children }: { children: ReactNode }) {
       totalStaffCount,
       lastActivityRef,
       updateSchoolField,
+      updateHomeHero,
       updateProfil,
       updateFungsionaris,
       updateProgramKerja,
@@ -287,6 +292,7 @@ export function AdminProvider({ children }: { children: ReactNode }) {
     activeDeptIndex,
     totalStaffCount,
     updateSchoolField,
+    updateHomeHero,
     updateProfil,
     updateFungsionaris,
     updateProgramKerja,

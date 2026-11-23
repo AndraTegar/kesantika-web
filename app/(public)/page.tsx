@@ -3,7 +3,6 @@ import Link from "next/link";
 import { ArrowUpRight, ExternalLink, Calendar } from "lucide-react";
 import { getSiteData } from "@/lib/site-data";
 
-// Komponen SVG Ikon Instagram
 function InstagramIcon({ className = "w-4 h-4" }: { className?: string }) {
   return (
     <svg
@@ -22,7 +21,6 @@ function InstagramIcon({ className = "w-4 h-4" }: { className?: string }) {
   );
 }
 
-// TEMPEL URL JSON DARI BEHOLD.SO DI SINI:
 const BEHOLD_FEED_URL = "https://feeds.behold.so/2TJ2CyHFueYJVzRmPu2z";
 
 interface IgPost {
@@ -105,20 +103,25 @@ async function getInstagramPosts(): Promise<IgPost[]> {
 }
 
 export default async function HomePage() {
-  // Ambil data dari database Supabase (Admin)
   const siteData = await getSiteData();
   const SCHOOL_INFO = siteData.schoolInfo;
+  const HOME_HERO = siteData.homeHero;
+
+  const heroBg = HOME_HERO.backgroundImage || "/images/utama-background.jpeg";
+  const heroTitle = HOME_HERO.title || "Selamat Datang di";
+  const heroHighlight = HOME_HERO.highlight || SCHOOL_INFO.name;
+  const heroSubtitle = HOME_HERO.subtitle || SCHOOL_INFO.tagline;
 
   // Ambil data postingan IG
   const posts = await getInstagramPosts();
 
   return (
     <div className="bg-white text-[#101820]">
-      {/* 1. HERO SECTION DENGAN BACKGROUND GAMBAR */}
+      {/* 1. HERO SECTION DINAMIS DARI ADMIN */}
       <section className="relative bg-[#101820] text-white py-28 lg:py-40 overflow-hidden">
         <Image
-          src="/images/utama-background.jpeg"
-          alt="Background Kesantika"
+          src={heroBg}
+          alt={`Background ${heroHighlight}`}
           fill
           priority
           className="object-cover object-center"
@@ -129,28 +132,33 @@ export default async function HomePage() {
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-4xl">
             <h1 className="text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight leading-[1.08] mb-6">
-              Selamat Datang di{" "}
-              <span className="text-[#BB9E5F]">{SCHOOL_INFO.name}</span>
+              {heroTitle}{" "}
+              <span className="text-[#BB9E5F]">{heroHighlight}</span>
             </h1>
 
             <p className="text-lg sm:text-xl text-slate-200 max-w-2xl leading-relaxed mb-10">
-              {SCHOOL_INFO.tagline}
+              {heroSubtitle}
             </p>
 
             <div className="flex flex-wrap items-center gap-4">
-              <Link
-                href="/ppdb"
-                className="bg-[#971A17] hover:bg-[#7a1512] text-white font-bold px-8 py-4 rounded-full transition-colors inline-flex items-center gap-2 shadow-lg"
-              >
-                Daftar Sekarang
-                <ArrowUpRight className="w-5 h-5" />
-              </Link>
-              <Link
-                href="/profil"
-                className="bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/20 text-white font-bold px-8 py-4 rounded-full transition-colors"
-              >
-                Tentang Kami
-              </Link>
+              {HOME_HERO.primaryBtnText && (
+                <Link
+                  href={HOME_HERO.primaryBtnUrl || "/"}
+                  className="bg-[#971A17] hover:bg-[#7a1512] text-white font-bold px-8 py-4 rounded-full transition-colors inline-flex items-center gap-2 shadow-lg"
+                >
+                  {HOME_HERO.primaryBtnText}
+                  <ArrowUpRight className="w-5 h-5" />
+                </Link>
+              )}
+
+              {HOME_HERO.secondaryBtnText && (
+                <Link
+                  href={HOME_HERO.secondaryBtnUrl || "/profil"}
+                  className="bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/20 text-white font-bold px-8 py-4 rounded-full transition-colors"
+                >
+                  {HOME_HERO.secondaryBtnText}
+                </Link>
+              )}
             </div>
           </div>
         </div>

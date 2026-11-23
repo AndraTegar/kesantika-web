@@ -14,29 +14,18 @@ export default async function ProfilPage() {
   const SCHOOL_INFO = siteData.schoolInfo;
   const PROFIL_DATA = siteData.profil;
 
-  // Gabungkan BPH, Sekretaris, dan Bendahara dari data Fungsionaris untuk bagian Pengurus Inti
-  const pengurusInti = [
-    ...siteData.fungsionaris.bph.map((p) => ({
-      ...p,
-      bidang: "Badan Pengurus Harian",
-    })),
-    ...siteData.fungsionaris.sekretaris.map((p) => ({
-      ...p,
-      bidang: "Administrasi & Kesekretariatan",
-    })),
-    ...siteData.fungsionaris.bendahara.map((p) => ({
-      ...p,
-      bidang: "Keuangan & Kebendaharaan",
-    })),
-  ];
+  const heroImageSrc = PROFIL_DATA.heroImage || "/images/utama-background.jpeg";
+  const heroTitle = PROFIL_DATA.heroTitle || "Tentang";
+  const heroHighlight = PROFIL_DATA.heroHighlight || SCHOOL_INFO.shortName;
+  const heroSubtitle = PROFIL_DATA.heroSubtitle || SCHOOL_INFO.tagline;
 
   return (
     <div className="bg-white text-[#101820]">
-      {/* 1. HERO SECTION DENGAN BACKGROUND GAMBAR */}
+      {/* 1. HERO SECTION DINAMIS DARI ADMIN */}
       <section className="relative bg-[#101820] text-white py-28 lg:py-40 overflow-hidden">
         <Image
-          src="/images/utama-background.jpeg"
-          alt="Background Kesantika"
+          src={heroImageSrc}
+          alt={`Background ${heroHighlight}`}
           fill
           priority
           className="object-cover object-center"
@@ -47,12 +36,12 @@ export default async function ProfilPage() {
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-4xl">
             <h1 className="text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight leading-[1.08] mb-6">
-              Tentang{" "}
-              <span className="text-[#BB9E5F]">{SCHOOL_INFO.shortName}</span>
+              {heroTitle}{" "}
+              <span className="text-[#BB9E5F]">{heroHighlight}</span>
             </h1>
 
             <p className="text-lg sm:text-xl text-slate-200 max-w-2xl leading-relaxed">
-              {SCHOOL_INFO.tagline}
+              {heroSubtitle}
             </p>
           </div>
         </div>

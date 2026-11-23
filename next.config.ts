@@ -1,7 +1,6 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
   experimental: {
     agentFeedback: true,
   },
@@ -15,9 +14,13 @@ const nextConfig: NextConfig = {
       },
     },
   },
-
   images: {
     remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "ik.imagekit.io",
+        pathname: "/**",
+      },
       {
         protocol: "https",
         hostname: "**.cdninstagram.com",

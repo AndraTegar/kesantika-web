@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { Save, ChevronRight, Users } from "lucide-react";
-import { getSiteData } from "@/lib/site-data";
 import { useAdmin } from "@/components/admin/AdminContext";
 import ProfilPanel from "@/components/admin/panels/ProfilPanel";
 
@@ -15,7 +14,7 @@ export default function AdminProfilPage() {
       <div className="bg-white rounded-lg border border-[#dfe3e8] p-6 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <nav className="flex items-center gap-1.5 text-xs text-[#637381] mb-1.5">
-            <Link href="/admin" className="hover:text-[#624bff]">
+            <Link href="/admin" className="hover:text-[#BA9A58]">
               Dashboard
             </Link>
             <ChevronRight className="w-3.5 h-3.5" />
@@ -34,7 +33,7 @@ export default function AdminProfilPage() {
           type="button"
           onClick={() => handleSave()}
           disabled={status.type === "saving"}
-          className="bg-[#624bff] hover:bg-[#503acc] disabled:opacity-50 text-white text-xs sm:text-sm font-semibold px-5 py-2.5 rounded-md inline-flex items-center justify-center gap-2 shadow-xs transition-colors cursor-pointer shrink-0"
+          className="bg-[#BA9A58] hover:bg-[#9e8042] disabled:opacity-50 text-white text-xs sm:text-sm font-semibold px-5 py-2.5 rounded-md inline-flex items-center justify-center gap-2 shadow-xs transition-colors cursor-pointer shrink-0"
         >
           <Save className="w-4 h-4" />
           {status.type === "saving" ? "Menyimpan..." : "Simpan Profil"}
@@ -42,9 +41,9 @@ export default function AdminProfilPage() {
       </div>
 
       {/* Info Sinkronisasi Pengurus Inti */}
-      <div className="bg-[#e0dcfe]/40 border border-[#624bff]/20 rounded-lg px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+      <div className="bg-[#BA9A58]/10 border border-[#BA9A58]/30 rounded-lg px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
         <div className="flex items-center gap-2.5 text-[#212b36]">
-          <Users className="w-4 h-4 text-[#624bff] shrink-0" />
+          <Users className="w-4 h-4 text-[#BA9A58] shrink-0" />
           <span>
             Bagian <strong>Pengurus Inti</strong> pada halaman Profil otomatis
             disinkronkan dari data <strong>BPH, Sekretaris & Bendahara</strong>{" "}
@@ -53,7 +52,7 @@ export default function AdminProfilPage() {
         </div>
         <Link
           href="/admin/fungsionaris"
-          className="font-bold text-[#624bff] hover:underline shrink-0"
+          className="font-bold text-[#BA9A58] hover:text-[#9e8042] hover:underline shrink-0"
         >
           Kelola Fungsionaris &rarr;
         </Link>

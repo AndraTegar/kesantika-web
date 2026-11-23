@@ -1,5 +1,6 @@
 export type ActiveModule =
   | "all"
+  | "home"
   | "identitas"
   | "profil"
   | "kontak"
@@ -9,6 +10,7 @@ export type ActiveModule =
   | "progja";
 
 import {
+  Home,
   Building2,
   Users,
   BookOpen,
@@ -27,6 +29,12 @@ export interface AdminNavItem {
 }
 
 export const ADMIN_NAV_ITEMS: AdminNavItem[] = [
+  {
+    href: "/admin/home",
+    title: "Hero Beranda",
+    desc: "Banner utama, tombol CTA & background home",
+    icon: Home,
+  },
   {
     href: "/admin/identitas",
     title: "Identitas Organisasi",
