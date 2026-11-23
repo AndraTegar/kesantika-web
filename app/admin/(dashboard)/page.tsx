@@ -17,7 +17,9 @@ import { ActiveModule } from "@/components/admin/types";
 
 const MODULE_ROUTES: Record<ActiveModule, string> = {
   all: "/admin",
+  home: "/admin/home",
   identitas: "/admin/identitas",
+  profil: "/admin/profil",
   fungsionaris: "/admin/fungsionaris",
   progja: "/admin/progja",
   kontak: "/admin/kontak",
