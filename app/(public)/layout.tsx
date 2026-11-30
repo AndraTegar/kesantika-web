@@ -30,6 +30,7 @@ export default async function PublicLayout({
     <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900">
       <Navbar pendaftaranUrl={pendaftaranUrl} />
       <main className="flex-1">{children}</main>
+      <Footer />
     </div>
   );
 }
